@@ -1,0 +1,10 @@
+---
+description: Stop and ask when facts are missing instead of inventing them.
+alwaysApply: true
+---
+
+# Ask — do not guess
+
+If a fact is missing (design, copy, breakpoint, page scope, stack, hosting, contact details, LinkedIn URL, or approved imagery), stop and ask.
+
+Figma is the visual source of truth for frames that exist. Do not invent tablet layouts or inner pages unless asked.

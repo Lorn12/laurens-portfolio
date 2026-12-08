@@ -1,0 +1,32 @@
+---
+description: Figma file keys, homepage frames, and handoff contract for this portfolio.
+alwaysApply: true
+---
+
+# Figma source of truth
+
+File: `https://www.figma.com/design/xN8y5wwemMGPbJAAY0UqVv/Portfolio`
+
+## Homepage
+
+- Desktop 1440: `6444:92`
+- Large tablet 1280: `6541:392`
+- Tablet 768: `6543:753`
+- Mobile 400: `6543:932`
+
+Detailed layouts exist mainly for 1440 and 400. Do not invent missing tablet layouts.
+
+## Design system / handoff
+
+- Design foundations: `6534:31`
+- Cursor handoff contract: `6533:537`
+- Primary: `#3347F7` (`Primary/primary-500`)
+- Neutrals: `#F9F9F9`, `#F0F2F2`, `#0E1012`
+- Font: Inter
+- Desktop gutters ~80px; rounded panels 16px outer + 64px inner; radius 24px
+- Mobile: 12px outer + 24px inner; radius 20px; H1 42 / H2 36
+
+## Interactions
+
+- Capabilities marquee: fixed CAPABILITIES label; skills scroll; respect `prefers-reduced-motion`
+- Selected Work carousel: DCP → ABPD → Tasquantum → DCP; keyboard-friendly controls

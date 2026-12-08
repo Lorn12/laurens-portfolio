@@ -1,0 +1,108 @@
+import "./style.css";
+
+const projects = [
+  {
+    id: "dcp",
+    kicker: "COMMERCIAL INTERIOR CONSTRUCTION",
+    title: "DCP Construction",
+    description:
+      "Commercial and industrial interior construction website focused on communicating trade capabilities, selected work and bid opportunities.",
+    industry: "Commercial construction",
+    role: "UX/UI, design systems",
+    tools: "Figma, reusable components",
+    focus: "Interior trade services",
+    image: "/images/project-dcp.webp",
+    imageAlt: "Commercial interior construction site with framing and unfinished ceiling systems",
+  },
+  {
+    id: "abpd",
+    kicker: "FOUNDATION / PIER DRILLING",
+    title: "Affordable Bellbottom Pier Drilling",
+    description:
+      "Houston-area pier drilling website organized around specialized foundation services and clear quote pathways.",
+    industry: "Foundation drilling",
+    role: "UX/UI, website structure",
+    tools: "Figma, WordPress, Elementor",
+    focus: "Service clarity and quotes",
+    image: "/images/project-abpd-thumb.webp",
+    imageAlt: "Pier drilling equipment on a construction site",
+  },
+  {
+    id: "tasquantum",
+    kicker: "INDUSTRIAL EQUIPMENT",
+    title: "Tasquantum",
+    description:
+      "Specialized equipment website organized so visitors can find drilling tools by machine type and move toward a quote.",
+    industry: "Industrial equipment",
+    role: "UX/UI, information architecture",
+    tools: "Figma, website development",
+    focus: "Equipment discovery",
+    image: "/images/about-secondary.webp",
+    imageAlt: "Industrial interior atmosphere pending approved Tasquantum project photography",
+  },
+];
+
+const menuToggle = document.querySelector("[data-menu-toggle]");
+const mobileNav = document.querySelector("[data-mobile-nav]");
+
+menuToggle?.addEventListener("click", () => {
+  const open = mobileNav?.classList.toggle("is-open");
+  menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+});
+
+mobileNav?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    mobileNav.classList.remove("is-open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+    menuToggle?.setAttribute("aria-label", "Open menu");
+  });
+});
+
+const carousel = document.querySelector("[data-carousel]");
+let index = 0;
+
+function renderCarousel(nextIndex) {
+  if (!carousel) return;
+  index = (nextIndex + projects.length) % projects.length;
+  const project = projects[index];
+  const next = projects[(index + 1) % projects.length];
+
+  const image = carousel.querySelector("[data-carousel-image]");
+  const kicker = carousel.querySelector("[data-carousel-kicker]");
+  const title = carousel.querySelector("[data-carousel-title]");
+  const desc = carousel.querySelector("[data-carousel-desc]");
+  const industry = carousel.querySelector("[data-carousel-industry]");
+  const role = carousel.querySelector("[data-carousel-role]");
+  const tools = carousel.querySelector("[data-carousel-tools]");
+  const focus = carousel.querySelector("[data-carousel-focus]");
+  const nextImage = carousel.querySelector("[data-carousel-next-image]");
+  const nextName = carousel.querySelector("[data-carousel-next-name]");
+
+  if (image) {
+    image.src = project.image;
+    image.alt = project.imageAlt;
+  }
+  if (kicker) kicker.textContent = project.kicker;
+  if (title) title.textContent = project.title;
+  if (desc) desc.textContent = project.description;
+  if (industry) industry.textContent = project.industry;
+  if (role) role.textContent = project.role;
+  if (tools) tools.textContent = project.tools;
+  if (focus) focus.textContent = project.focus;
+  if (nextImage) {
+    nextImage.src = next.image;
+    nextImage.alt = "";
+  }
+  if (nextName) nextName.textContent = next.title;
+}
+
+carousel?.querySelector("[data-carousel-prev]")?.addEventListener("click", () => {
+  renderCarousel(index - 1);
+});
+
+carousel?.querySelector("[data-carousel-next]")?.addEventListener("click", () => {
+  renderCarousel(index + 1);
+});
+
+renderCarousel(0);

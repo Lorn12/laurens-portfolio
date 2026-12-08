@@ -1,0 +1,31 @@
+---
+description: Live pages, stack, and what must stay unbuilt until Figma + user say so.
+alwaysApply: true
+---
+
+# Page scope and stack
+
+This repo is HTML + Vite + Tailwind CSS v4 + Express health server. Do not introduce WordPress, React, Next.js, or another stack unless the user asks.
+
+## Brand
+
+- Public brand: **Lauren Wooten**
+- Never use Louiux or Lauren Vestal on the live site
+
+## Live in code now
+
+- Home: `index.html` (sections matching Home Page desktop `6444:92` and mobile `6543:932`)
+- 404: `404.html` stub
+
+## Not built yet — stop and ask
+
+About, Services, Contact, Work listing, case studies, Process page, Login, and any inner pages.
+
+## Rules of engagement
+
+- Only change the breakpoint or section the user named
+- Figma is the visual source of truth for homepage layout and copy already in the frames
+- Do not invent testimonials, metrics, contact details, LinkedIn URL, or unapproved project imagery
+- LinkedIn hrefs stay `#` until the user provides a verified profile URL
+- ABPD/Tasquantum imagery in Figma may be illustrative — replace when user approves authentic assets
+- Update this rule when frame IDs or live pages change
