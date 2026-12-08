@@ -1,5 +1,7 @@
 import "./style.css";
 
+const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
+
 const projects = [
   {
     id: "dcp",
@@ -11,7 +13,7 @@ const projects = [
     role: "UX/UI, design systems",
     tools: "Figma, reusable components",
     focus: "Interior trade services",
-    image: "/images/project-dcp.webp",
+    image: asset("images/project-dcp.webp"),
     imageAlt: "Commercial interior construction site with framing and unfinished ceiling systems",
   },
   {
@@ -24,7 +26,7 @@ const projects = [
     role: "UX/UI, website structure",
     tools: "Figma, WordPress, Elementor",
     focus: "Service clarity and quotes",
-    image: "/images/project-abpd-thumb.webp",
+    image: asset("images/project-abpd-thumb.webp"),
     imageAlt: "Pier drilling equipment on a construction site",
   },
   {
@@ -37,7 +39,7 @@ const projects = [
     role: "UX/UI, information architecture",
     tools: "Figma, website development",
     focus: "Equipment discovery",
-    image: "/images/about-secondary.webp",
+    image: asset("images/about-secondary.webp"),
     imageAlt: "Industrial interior atmosphere pending approved Tasquantum project photography",
   },
 ];

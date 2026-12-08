@@ -6,6 +6,8 @@ import { defineConfig } from "vite";
 const root = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
+  // GitHub Pages project sites need the repo subpath; local/VPS stay at root.
+  base: process.env.VITE_BASE || "/",
   appType: "mpa",
   plugins: [tailwindcss()],
   build: {
