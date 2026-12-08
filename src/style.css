@@ -159,12 +159,17 @@ button {
   overflow: visible;
 }
 
-/* Real ring node (not ::after) — iOS Safari freezes pseudo + CSS-var transforms */
+/* Real ring node — explicit box + translate3d (iOS freezes ::after / CSS keyframes) */
 .dot__ring {
   position: absolute;
-  inset: -1px;
-  border-radius: inherit;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 999px;
   border: 1.5px solid var(--color-primary-500);
+  box-sizing: border-box;
   pointer-events: none;
   will-change: transform, opacity;
   transform: translate3d(0, 0, 0);
@@ -656,33 +661,15 @@ button {
 }
 
 .hero__card {
-  /* Blur lives on ::before so the pulse ring isn't clipped (esp. iOS Safari). */
+  /* Solid glass fill — backdrop-filter on this card freezes iPhone button pulse. */
   position: relative;
-  isolation: isolate;
   overflow: visible;
-  background: transparent;
+  background: rgba(0, 0, 0, 0.55);
   border-radius: 16px;
   padding: 16px;
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-
-.hero__card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-radius: inherit;
-  background: rgba(0, 0, 0, 0.36);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  pointer-events: none;
-}
-
-.hero__card > * {
-  position: relative;
-  z-index: 1;
 }
 
 @media (min-width: 810px) {
@@ -820,6 +807,7 @@ button {
 }
 
 .marquee__viewport {
+  position: relative;
   flex: 1;
   min-width: 0;
   /* scrollLeft-driven (ABPD) — more reliable on iPhone than CSS/transform marquees */
@@ -830,20 +818,38 @@ button {
   touch-action: pan-y;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 .marquee__viewport::-webkit-scrollbar {
   display: none;
 }
 
+/* Edge fades as siblings (mask-image can break iOS scrollLeft) */
+.marquee__viewport::before,
+.marquee__viewport::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 1;
+  width: 28px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.marquee__viewport::before {
+  left: 0;
+  background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
+}
+
+.marquee__viewport::after {
+  right: 0;
+  background: linear-gradient(to left, #fff, rgba(255, 255, 255, 0));
+}
+
 .marquee__track {
   display: flex;
   width: max-content;
   gap: 0;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 .marquee__group {
