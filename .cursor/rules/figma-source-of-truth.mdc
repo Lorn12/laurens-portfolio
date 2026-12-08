@@ -16,6 +16,15 @@ File: `https://www.figma.com/design/xN8y5wwemMGPbJAAY0UqVv/Portfolio`
 
 Detailed layouts exist mainly for 1440 and 400. Do not invent missing tablet layouts.
 
+## Live CSS breakpoints (Halden / Framer-aligned)
+
+- Phone: below `810px` (stacked)
+- Tablet: `810px`–`1199px` (stacked columns; tablet spacing/type only)
+- Desktop: `1200px`+ (side-by-side layouts)
+- Content max stays `1280px`; desktop gutters `80px`
+- Dense 3–4 column grids (process, footer, capability cards) wait until `1200px`
+- Hero glass: mobile/tablet share eyebrow+title panel; desktop keeps eyebrow chip only
+
 ## Design system / handoff
 
 - Design foundations: `6534:31`

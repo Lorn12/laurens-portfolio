@@ -13,9 +13,10 @@
   --color-divider-dark: #40454d;
   --color-control-dark: #262b33;
   --font-sans: Inter, system-ui, sans-serif;
-  --breakpoint-sm: 400px;
-  --breakpoint-md: 768px;
-  --breakpoint-lg: 1280px;
+  /* Match Halden / Framer defaults: phone <810, tablet 810–1199, desktop 1200+ */
+  --breakpoint-sm: 390px;
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
   --breakpoint-xl: 1440px;
 }
 
@@ -31,11 +32,11 @@
   --eyebrow-size: 11px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   :root {
-    --page-gutter: 40px;
+    --page-gutter: 32px;
     --panel-inset: 16px;
-    --panel-pad: 40px;
+    --panel-pad: 32px;
     --radius-panel: 24px;
     --h1-size: 52px;
     --h2-size: 44px;
@@ -43,7 +44,7 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   :root {
     --page-gutter: 80px;
     --panel-pad: 64px;
@@ -71,7 +72,7 @@ img {
 }
 
 /* Content column. Parents stay full-bleed.
-   Width is min(1280px, 100% - 2 × the current gutter).
+   Width is min(content-max, 100% - 2 × the current gutter).
    Inset panels already pad their content, so they zero the gutter. */
 .content-shell {
   --shell-gutter: var(--page-gutter);
@@ -257,7 +258,7 @@ button {
   text-align: right;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 809px) {
   /* Figma 400: only the left utility label stays visible */
   .utility-strip .content-shell > p:last-child {
     display: none;
@@ -275,7 +276,7 @@ button {
   background: var(--color-neutrals-100);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 809px) {
   .site-nav {
     padding: 18px 0;
   }
@@ -366,7 +367,7 @@ button {
   gap: 16px;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .site-nav__links,
   .site-nav__cta {
     display: inline-flex;
@@ -397,7 +398,7 @@ button {
   color: #fff;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__panel {
     --hero-pad-x: 32px;
     min-height: 760px;
@@ -406,15 +407,7 @@ button {
   }
 }
 
-@media (min-width: 1024px) {
-  .hero__panel {
-    --hero-pad-x: 40px;
-    min-height: 760px;
-    padding: 40px 40px 20px;
-  }
-}
-
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .hero__panel {
     --hero-pad-x: 64px;
     min-height: 811px;
@@ -441,14 +434,14 @@ button {
   object-position: 78% 42%;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__bg,
   .hero__fg {
     object-position: 72% 45%;
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .hero__bg,
   .hero__fg {
     object-position: 68% 45%;
@@ -483,32 +476,21 @@ button {
   user-select: none;
 }
 
-/* Tablet frame only. Above 768 the name stays in the wide hero. */
-@media (min-width: 768px) and (max-width: 768px) {
+/* Stacked tablet: large watermark, not full desktop scale */
+@media (min-width: 810px) {
   .hero__name {
-    top: 160px;
+    top: 140px;
     transform: translateY(-50%);
-    font-size: clamp(88px, 14vw, 140px);
+    font-size: clamp(88px, 12vw, 160px);
     line-height: 0.9;
     letter-spacing: -0.03em;
     color: rgba(14, 16, 18, 0.48);
   }
 }
 
-/* Wide hero holds until the 768 tablet frame, then the type steps up at 1280. */
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .hero__name {
     top: 28%;
-    transform: translateY(-50%);
-    font-size: clamp(112px, 16vw, 280px);
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    color: rgba(14, 16, 18, 0.48);
-  }
-}
-
-@media (min-width: 1280px) {
-  .hero__name {
     font-size: clamp(200px, 17vw, 300px);
   }
 }
@@ -529,7 +511,7 @@ button {
   );
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__gradient {
     background: linear-gradient(
       180deg,
@@ -556,7 +538,7 @@ button {
   letter-spacing: 0.45px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 809px) {
   /* Figma 400: only the left hero meta label */
   .hero__meta > p:last-child {
     display: none;
@@ -571,7 +553,7 @@ button {
   gap: 12px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__body {
     margin-top: auto;
     padding-top: 0;
@@ -586,7 +568,7 @@ button {
   opacity: 0.9;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 809px) {
   /* Figma 400 has no divider above the skills ribbon */
   .hero__divider {
     display: none;
@@ -600,24 +582,18 @@ button {
   width: 100%;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__content {
     gap: 20px;
   }
 }
 
-@media (min-width: 769px) {
-  .hero__content {
-    grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
-    align-items: start;
-    justify-content: space-between;
-    gap: 32px;
-  }
-}
-
-@media (min-width: 1280px) {
+/* Side-by-side hero only at desktop — avoids the crush under ~1200px */
+@media (min-width: 1200px) {
   .hero__content {
     grid-template-columns: minmax(0, 1.4fr) minmax(280px, 416px);
+    align-items: start;
+    justify-content: space-between;
     gap: 40px;
   }
 }
@@ -625,36 +601,46 @@ button {
 .hero__intro {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 16px;
-  /* Mobile: localized frosted glass behind title (Figma 400) */
+  /* Mobile + regular tablet: eyebrow + title share one frosted panel */
   backdrop-filter: blur(10px);
-  background: rgba(0, 0, 0, 0.47);
+  -webkit-backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.4);
   border-radius: 16px;
   padding: 14px 16px 16px;
 }
 
-@media (min-width: 768px) and (max-width: 768px) {
+@media (min-width: 810px) and (max-width: 1199px) {
   .hero__intro {
-    /* Tablet: localized frosted glass (Figma 768) */
-    max-width: 480px;
-    background: rgba(0, 0, 0, 0.4);
+    gap: 20px;
     padding: 16px;
-  }
-
-  .hero__card,
-  .hero__footer {
-    max-width: 480px;
   }
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .hero__intro {
     gap: 24px;
     max-width: 675px;
+    /* Desktop + large tablet: drop shared panel; title sits free */
     backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     background: transparent;
     border-radius: 0;
     padding: 0;
+  }
+
+  .hero__footer {
+    max-width: none;
+  }
+
+  /* Desktop + large tablet: eyebrow alone in a frosted chip */
+  .hero__intro .eyebrow {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: rgba(0, 0, 0, 0.48);
+    border-radius: 999px;
+    padding: 10px 16px 10px 14px;
   }
 }
 
@@ -665,7 +651,13 @@ button {
   line-height: 1.1;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
+  .hero__title {
+    text-shadow: 0 1px 18px rgba(14, 16, 18, 0.35);
+  }
+}
+
+@media (min-width: 810px) {
   .hero__title {
     font-size: var(--h1-size);
   }
@@ -690,7 +682,7 @@ button {
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  background: rgba(0, 0, 0, 0.38);
+  background: rgba(0, 0, 0, 0.36);
   backdrop-filter: blur(12px);
   pointer-events: none;
 }
@@ -700,27 +692,18 @@ button {
   z-index: 1;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__card {
     padding: 20px;
     gap: 18px;
   }
-
-  .hero__card::before {
-    background: rgba(0, 0, 0, 0.36);
-  }
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .hero__card {
     width: 100%;
-    justify-self: end;
-  }
-}
-
-@media (min-width: 1280px) {
-  .hero__card {
     max-width: 416px;
+    justify-self: end;
   }
 }
 
@@ -730,7 +713,7 @@ button {
   line-height: 1.75;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__copy {
     font-size: 16px;
   }
@@ -753,7 +736,7 @@ button {
   gap: 8px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 809px) {
   .hero__actions .btn--primary {
     height: 52px;
   }
@@ -764,19 +747,33 @@ button {
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__actions {
     gap: 12px;
-    width: auto;
+    width: 100%;
+    flex-wrap: wrap;
   }
 
   .hero__actions .btn {
-    flex: 0 0 auto;
-    width: fit-content;
+    flex: 1 1 auto;
+    width: auto;
+    min-width: min(100%, 160px);
     padding-inline: 24px;
     gap: 12px;
     font-size: 14px;
     letter-spacing: 0.45px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero__actions {
+    width: auto;
+    flex-wrap: nowrap;
+  }
+
+  .hero__actions .btn {
+    flex: 0 0 auto;
+    min-width: 0;
   }
 }
 
@@ -793,13 +790,13 @@ button {
   letter-spacing: 0.45px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .hero__footer {
     background: rgba(14, 16, 18, 0.71);
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .hero__footer {
     flex-wrap: nowrap;
     justify-content: space-between;
@@ -864,7 +861,7 @@ button {
   height: 6px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 809px) {
   .marquee__track {
     animation-duration: 20s;
   }
@@ -890,7 +887,7 @@ button {
   padding-block: 64px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .section {
     padding-block: 80px;
   }
@@ -913,22 +910,16 @@ button {
   gap: 24px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .intro {
     grid-template-columns: auto 1fr;
-    gap: 32px;
+    gap: 40px;
     align-items: start;
   }
 
   .intro__body {
     max-width: 920px;
     justify-self: end;
-  }
-}
-
-@media (min-width: 1280px) {
-  .intro {
-    gap: 40px;
   }
 }
 
@@ -968,13 +959,13 @@ button {
   padding: 40px var(--panel-pad);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .panel--dark {
     padding: 60px var(--panel-pad);
   }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .panel--dark {
     padding: 80px var(--panel-pad);
   }
@@ -985,7 +976,7 @@ button {
   padding: 40px var(--panel-pad);
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .panel--soft {
     padding: 80px var(--panel-pad);
   }
@@ -998,16 +989,11 @@ button {
   margin-bottom: 40px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .work-head {
     flex-direction: row;
     justify-content: space-between;
     align-items: flex-start;
-  }
-}
-
-@media (min-width: 1280px) {
-  .work-head {
     margin-bottom: 60px;
   }
 }
@@ -1038,17 +1024,11 @@ button {
   gap: 28px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .carousel {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    gap: 40px;
-    align-items: start;
-  }
-}
-
-@media (min-width: 1280px) {
-  .carousel {
     gap: 60px;
+    align-items: start;
   }
 }
 
@@ -1090,7 +1070,7 @@ button {
   line-height: 1.2;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .carousel__title {
     font-size: 36px;
   }
@@ -1175,7 +1155,7 @@ button {
   text-align: left;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 810px) {
   .carousel__controls {
     gap: 12px;
   }
@@ -1233,18 +1213,11 @@ button {
   gap: 40px;
 }
 
-@media (min-width: 769px) {
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 40px;
-    align-items: start;
-  }
-}
-
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .about-grid {
     grid-template-columns: minmax(0, 540px) minmax(0, 1fr);
     gap: 80px;
+    align-items: start;
   }
 }
 
@@ -1286,7 +1259,7 @@ button {
   border-top: 1px solid var(--color-neutrals-300);
 }
 
-@media (min-width: 640px) {
+@media (min-width: 810px) {
   .about__facts {
     grid-template-columns: 1fr 1fr;
   }
@@ -1305,7 +1278,7 @@ button {
   padding: 40px var(--panel-pad);
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .capabilities {
     padding: 80px var(--panel-pad);
   }
@@ -1336,22 +1309,16 @@ button {
   margin-bottom: 40px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .capabilities__head {
     grid-template-columns: auto 1fr;
-    gap: 32px;
+    gap: 40px;
     align-items: start;
   }
 
   .capabilities__head .section-title {
     max-width: 920px;
     justify-self: end;
-  }
-}
-
-@media (min-width: 1280px) {
-  .capabilities__head {
-    gap: 40px;
   }
 }
 
@@ -1368,14 +1335,14 @@ button {
   gap: 16px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .cap-grid {
     grid-template-columns: 1fr 1fr;
     gap: 24px;
   }
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1200px) {
   .cap-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -1428,10 +1395,11 @@ button {
   margin-bottom: 40px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .process-head {
     grid-template-columns: auto 1fr;
-    gap: 32px;
+    gap: 40px;
+    margin-bottom: 60px;
   }
 
   .process-head .section-title {
@@ -1440,27 +1408,14 @@ button {
   }
 }
 
-@media (min-width: 1280px) {
-  .process-head {
-    gap: 40px;
-    margin-bottom: 60px;
-  }
-}
-
 .process-grid {
   display: grid;
   gap: 24px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .process-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .process-grid {
     gap: 40px;
   }
 }
@@ -1503,14 +1458,7 @@ button {
   gap: 40px;
 }
 
-@media (min-width: 769px) {
-  .practice {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 40px;
-  }
-}
-
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .practice {
     grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
     gap: 80px;
@@ -1550,7 +1498,7 @@ button {
   line-height: 1.35;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .evidence-row__decision {
     font-size: 22px;
   }
@@ -1571,7 +1519,7 @@ button {
   color: #fff;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1200px) {
   .cta {
     padding: 80px var(--panel-pad);
   }
@@ -1601,17 +1549,11 @@ button {
   gap: 32px;
 }
 
-@media (min-width: 769px) {
+@media (min-width: 1200px) {
   .cta__inner {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 48px;
-    align-items: center;
-  }
-}
-
-@media (min-width: 1280px) {
-  .cta__inner {
     gap: 80px;
+    align-items: center;
   }
 }
 
@@ -1644,14 +1586,14 @@ button {
   gap: 8px;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 809px) {
   .cta__actions .btn {
     font-size: 13px;
     letter-spacing: 0.2px;
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
   .cta__actions {
     gap: 16px;
     width: auto;
@@ -1677,7 +1619,14 @@ button {
   gap: 32px;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 810px) {
+  .footer-grid {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1200px) {
   .footer-grid {
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
     gap: 40px;

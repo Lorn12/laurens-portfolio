@@ -16,6 +16,7 @@ This repo is HTML + Vite + Tailwind CSS v4 + Express health server. Do not intro
 
 - Home: `index.html` (sections matching Home Page desktop `6444:92` and mobile `6543:932`)
 - 404: `404.html` stub
+- Responsive CSS: Halden/Framer sizes — stack below `1200px`, tablet tokens from `810px`
 
 ## Not built yet — stop and ask
 
