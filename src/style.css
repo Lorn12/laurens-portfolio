@@ -765,6 +765,7 @@ button {
   border-radius: 10px;
   background: rgba(14, 16, 18, 0.73);
   backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.45px;
@@ -806,10 +807,36 @@ button {
   font-weight: 500;
 }
 
-.marquee__viewport {
+/* Fade wrapper stays fixed; scroll lives on the inner viewport (ABPD / iPhone-safe) */
+.marquee__fade {
   position: relative;
   flex: 1;
   min-width: 0;
+}
+
+.marquee__fade::before,
+.marquee__fade::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  width: 40px;
+  height: 100%;
+  pointer-events: none;
+}
+
+.marquee__fade::before {
+  left: 0;
+  background: linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.marquee__fade::after {
+  right: 0;
+  background: linear-gradient(to left, #fff 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+.marquee__viewport {
+  max-width: 100%;
   /* scrollLeft-driven (ABPD) — more reliable on iPhone than CSS/transform marquees */
   overflow-x: auto;
   overflow-y: hidden;
@@ -822,28 +849,6 @@ button {
 
 .marquee__viewport::-webkit-scrollbar {
   display: none;
-}
-
-/* Edge fades as siblings (mask-image can break iOS scrollLeft) */
-.marquee__viewport::before,
-.marquee__viewport::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  z-index: 1;
-  width: 28px;
-  height: 100%;
-  pointer-events: none;
-}
-
-.marquee__viewport::before {
-  left: 0;
-  background: linear-gradient(to right, #fff, rgba(255, 255, 255, 0));
-}
-
-.marquee__viewport::after {
-  right: 0;
-  background: linear-gradient(to left, #fff, rgba(255, 255, 255, 0));
 }
 
 .marquee__track {
@@ -1315,10 +1320,13 @@ button {
 
 .cap-tray {
   backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
   background: rgba(255, 255, 255, 0.26);
   border-radius: var(--radius-panel);
   box-shadow: 0 12px 30px rgba(31, 38, 51, 0.09);
   padding: 20px;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .cap-grid {
@@ -1341,10 +1349,13 @@ button {
 
 .cap-card {
   backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
   background: rgba(255, 255, 255, 0.7);
   border-radius: var(--radius-card);
   box-shadow: 0 6px 16px rgba(26, 33, 43, 0.07);
   padding: 24px 20px;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .cap-card__top {
