@@ -163,3 +163,176 @@ carousel?.addEventListener("keydown", (event) => {
 });
 
 renderCarousel(0);
+
+/* —— Button pulse (JS vars — CSS keyframes freeze on iOS Safari) —— */
+const PULSE_DURATION_MS = 1600;
+const pulseDots = [...document.querySelectorAll(".dot--pulse")];
+let pulseFrame = 0;
+let pulseTimer = 0;
+let pulseLastTime = 0;
+let pulseOrigin = performance.now();
+
+function easeOutCubic(t) {
+  return 1 - (1 - t) ** 3;
+}
+
+function paintPulse(now) {
+  const cycle = ((now - pulseOrigin) % PULSE_DURATION_MS) / PULSE_DURATION_MS;
+  const eased = easeOutCubic(cycle);
+  const scale = 1 + eased * 1.75;
+  const opacity = 0.9 * (1 - eased);
+  const scaleValue = String(scale);
+  const opacityValue = String(opacity);
+
+  for (const dot of pulseDots) {
+    dot.style.setProperty("--pulse-scale", scaleValue);
+    dot.style.setProperty("--pulse-opacity", opacityValue);
+  }
+}
+
+function tickPulse(now) {
+  if (!pulseDots.length) {
+    pulseFrame = 0;
+    return;
+  }
+  pulseLastTime = now;
+  paintPulse(now);
+  pulseFrame = requestAnimationFrame(tickPulse);
+}
+
+function startPulse() {
+  if (!pulseDots.length) return;
+  if (!pulseFrame) {
+    pulseFrame = requestAnimationFrame(tickPulse);
+  }
+  /* Watchdog: iOS Safari can stall rAF while the page is visible */
+  if (!pulseTimer) {
+    pulseTimer = window.setInterval(() => {
+      if (performance.now() - pulseLastTime > 80) {
+        tickPulse(performance.now());
+      }
+    }, 50);
+  }
+}
+
+if (pulseDots.length) {
+  startPulse();
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      pulseOrigin = performance.now();
+      pulseLastTime = 0;
+      startPulse();
+    }
+  });
+}
+
+/* —— Capability marquee (translate3d + rAF — CSS keyframes freeze on iOS Safari) —— */
+const capabilityTrack = document.querySelector("[data-capability-track]");
+const capabilityMarquee = document.querySelector("[data-capability-marquee]");
+const capabilitySet = document.querySelector("[data-capability-set]");
+const CAPABILITY_PX_PER_SECOND = 40;
+
+let capabilitySetWidth = 0;
+let capabilityOffset = 0;
+let capabilityLastTime = 0;
+let capabilityFrame = 0;
+let capabilityTimer = 0;
+let capabilityViewportWidth = window.innerWidth;
+
+function stopCapabilityMarquee() {
+  if (capabilityFrame) {
+    cancelAnimationFrame(capabilityFrame);
+    capabilityFrame = 0;
+  }
+  if (capabilityTimer) {
+    window.clearInterval(capabilityTimer);
+    capabilityTimer = 0;
+  }
+}
+
+function paintCapabilityMarquee() {
+  if (!capabilityMarquee) return;
+  const value = `translate3d(${-capabilityOffset}px, 0, 0)`;
+  capabilityMarquee.style.transform = value;
+  capabilityMarquee.style.webkitTransform = value;
+}
+
+function tickCapabilityMarquee(now) {
+  if (!capabilityMarquee || !capabilitySetWidth) {
+    capabilityFrame = 0;
+    return;
+  }
+
+  if (!capabilityLastTime) capabilityLastTime = now;
+  const delta = Math.min((now - capabilityLastTime) / 1000, 0.05);
+  capabilityLastTime = now;
+  capabilityOffset = (capabilityOffset + CAPABILITY_PX_PER_SECOND * delta) % capabilitySetWidth;
+  paintCapabilityMarquee();
+  capabilityFrame = requestAnimationFrame(tickCapabilityMarquee);
+}
+
+function startCapabilityMarquee() {
+  if (!capabilitySetWidth) return;
+  if (!capabilityFrame) {
+    capabilityLastTime = 0;
+    capabilityFrame = requestAnimationFrame(tickCapabilityMarquee);
+  }
+  /* Watchdog: iOS Safari can stall rAF while the page is visible */
+  if (!capabilityTimer) {
+    capabilityTimer = window.setInterval(() => {
+      if (performance.now() - capabilityLastTime > 80) {
+        tickCapabilityMarquee(performance.now());
+      }
+    }, 50);
+  }
+}
+
+function updateCapabilityMarquee() {
+  if (!capabilityTrack || !capabilityMarquee || !capabilitySet) return;
+
+  stopCapabilityMarquee();
+  capabilityMarquee.querySelectorAll("[data-capability-clone]").forEach((node) => node.remove());
+  capabilityOffset = 0;
+  paintCapabilityMarquee();
+
+  const setWidth = capabilitySet.offsetWidth;
+  const trackWidth = capabilityTrack.clientWidth;
+  if (!setWidth) return;
+
+  capabilitySetWidth = setWidth;
+
+  const copies = Math.max(2, Math.ceil((trackWidth + setWidth) / setWidth));
+  for (let i = 1; i < copies; i += 1) {
+    const clone = capabilitySet.cloneNode(true);
+    clone.removeAttribute("data-capability-set");
+    clone.setAttribute("data-capability-clone", "");
+    clone.setAttribute("aria-hidden", "true");
+    capabilityMarquee.appendChild(clone);
+  }
+
+  startCapabilityMarquee();
+}
+
+function onCapabilityViewportChange() {
+  if (window.innerWidth === capabilityViewportWidth) return;
+  capabilityViewportWidth = window.innerWidth;
+  updateCapabilityMarquee();
+}
+
+if (capabilityTrack && capabilityMarquee && capabilitySet) {
+  updateCapabilityMarquee();
+  requestAnimationFrame(() => requestAnimationFrame(updateCapabilityMarquee));
+  window.addEventListener("resize", onCapabilityViewportChange);
+  window.addEventListener("orientationchange", () => {
+    capabilityViewportWidth = -1;
+    onCapabilityViewportChange();
+  });
+  window.addEventListener("pageshow", updateCapabilityMarquee);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") {
+      capabilityLastTime = 0;
+      startCapabilityMarquee();
+    }
+  });
+  document.fonts?.ready.then(updateCapabilityMarquee);
+}

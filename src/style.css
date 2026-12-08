@@ -157,6 +157,8 @@ button {
   position: relative;
   /* Keep ring from being clipped by frosted glass / overflow ancestors */
   overflow: visible;
+  --pulse-scale: 1;
+  --pulse-opacity: 0.9;
 }
 
 .dot--pulse::after {
@@ -165,24 +167,18 @@ button {
   inset: -1px;
   border-radius: inherit;
   border: 1.5px solid var(--color-primary-500);
-  animation: dot-pulse 1.6s ease-out infinite;
+  /* JS drives scale/opacity — CSS keyframes freeze on iOS Safari */
+  transform: translate3d(0, 0, 0) scale(var(--pulse-scale));
+  -webkit-transform: translate3d(0, 0, 0) scale(var(--pulse-scale));
+  opacity: var(--pulse-opacity);
   pointer-events: none;
   will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .dot--pulse.dot--white::after {
   border-color: #fff;
-}
-
-@keyframes dot-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.9;
-  }
-  100% {
-    transform: scale(2.75);
-    opacity: 0;
-  }
 }
 
 .btn {
@@ -684,6 +680,7 @@ button {
   border-radius: inherit;
   background: rgba(0, 0, 0, 0.36);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   pointer-events: none;
 }
 
@@ -837,11 +834,17 @@ button {
   display: flex;
   width: max-content;
   gap: 0;
-  animation: marquee-scroll 28s linear infinite;
+  /* Continuous marquee — JS translate3d + rAF (iOS Safari freezes CSS keyframes) */
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .marquee__group {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 24px;
   padding-right: 36px;
@@ -859,28 +862,6 @@ button {
 .marquee__item img {
   width: 6px;
   height: 6px;
-}
-
-@media (max-width: 809px) {
-  .marquee__track {
-    animation-duration: 20s;
-  }
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track,
-  .dot--pulse::after {
-    animation: none;
-  }
 }
 
 .section {
