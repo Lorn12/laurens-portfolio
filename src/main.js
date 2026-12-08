@@ -82,8 +82,18 @@ function renderCarousel(nextIndex) {
   const nextName = carousel.querySelector("[data-carousel-next-name]");
 
   if (image) {
-    image.src = project.image;
-    image.alt = project.imageAlt;
+    const swap = () => {
+      image.src = project.image;
+      image.alt = project.imageAlt;
+      image.classList.remove("is-fading");
+    };
+
+    if (image.getAttribute("src") && image.getAttribute("src") !== project.image) {
+      image.classList.add("is-fading");
+      window.setTimeout(swap, 120);
+    } else {
+      swap();
+    }
   }
   if (kicker) kicker.textContent = project.kicker;
   if (title) title.textContent = project.title;
@@ -99,12 +109,57 @@ function renderCarousel(nextIndex) {
   if (nextName) nextName.textContent = next.title;
 }
 
-carousel?.querySelector("[data-carousel-prev]")?.addEventListener("click", () => {
-  renderCarousel(index - 1);
-});
+function bindCarouselControl(selector, delta) {
+  const control = carousel?.querySelector(selector);
+  if (!control) return;
 
-carousel?.querySelector("[data-carousel-next]")?.addEventListener("click", () => {
-  renderCarousel(index + 1);
+  control.addEventListener("click", (event) => {
+    event.preventDefault();
+    renderCarousel(index + delta);
+  });
+}
+
+bindCarouselControl("[data-carousel-prev]", -1);
+bindCarouselControl("[data-carousel-next]", 1);
+
+const carouselImage = carousel?.querySelector(".carousel__image");
+if (carouselImage) {
+  let startX = 0;
+  let tracking = false;
+
+  carouselImage.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      tracking = true;
+      startX = event.clientX;
+      carouselImage.setPointerCapture?.(event.pointerId);
+    },
+    { passive: true },
+  );
+
+  carouselImage.addEventListener("pointerup", (event) => {
+    if (!tracking) return;
+    tracking = false;
+    const deltaX = event.clientX - startX;
+    if (Math.abs(deltaX) < 40) return;
+    renderCarousel(index + (deltaX < 0 ? 1 : -1));
+  });
+
+  carouselImage.addEventListener("pointercancel", () => {
+    tracking = false;
+  });
+}
+
+carousel?.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    renderCarousel(index - 1);
+  }
+  if (event.key === "ArrowRight") {
+    event.preventDefault();
+    renderCarousel(index + 1);
+  }
 });
 
 renderCarousel(0);
