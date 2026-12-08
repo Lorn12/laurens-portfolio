@@ -157,27 +157,23 @@ button {
   position: relative;
   /* Keep ring from being clipped by frosted glass / overflow ancestors */
   overflow: visible;
-  --pulse-scale: 1;
-  --pulse-opacity: 0.9;
 }
 
-.dot--pulse::after {
-  content: "";
+/* Real ring node (not ::after) — iOS Safari freezes pseudo + CSS-var transforms */
+.dot__ring {
   position: absolute;
   inset: -1px;
   border-radius: inherit;
   border: 1.5px solid var(--color-primary-500);
-  /* JS drives scale/opacity — CSS keyframes freeze on iOS Safari */
-  transform: translate3d(0, 0, 0) scale(var(--pulse-scale));
-  -webkit-transform: translate3d(0, 0, 0) scale(var(--pulse-scale));
-  opacity: var(--pulse-opacity);
   pointer-events: none;
   will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-.dot--pulse.dot--white::after {
+.dot--white .dot__ring {
   border-color: #fff;
 }
 
@@ -826,18 +822,26 @@ button {
 .marquee__viewport {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
+  /* scrollLeft-driven (ABPD) — more reliable on iPhone than CSS/transform marquees */
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: auto;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .marquee__track {
   display: flex;
   width: max-content;
   gap: 0;
-  /* Continuous marquee — JS translate3d + rAF (iOS Safari freezes CSS keyframes) */
   will-change: transform;
-  transform: translate3d(0, 0, 0);
-  -webkit-transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }

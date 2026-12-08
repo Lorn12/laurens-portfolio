@@ -164,9 +164,20 @@ carousel?.addEventListener("keydown", (event) => {
 
 renderCarousel(0);
 
-/* —— Button pulse (JS vars — CSS keyframes freeze on iOS Safari) —— */
+/* —— Button pulse (real ring + translate3d — iOS freezes ::after / CSS keyframes) —— */
 const PULSE_DURATION_MS = 1600;
 const pulseDots = [...document.querySelectorAll(".dot--pulse")];
+const pulseRings = pulseDots.map((dot) => {
+  let ring = dot.querySelector(".dot__ring");
+  if (!ring) {
+    ring = document.createElement("span");
+    ring.className = "dot__ring";
+    ring.setAttribute("aria-hidden", "true");
+    dot.appendChild(ring);
+  }
+  ring.style.willChange = "transform, opacity";
+  return ring;
+});
 let pulseFrame = 0;
 let pulseTimer = 0;
 let pulseLastTime = 0;
@@ -180,18 +191,18 @@ function paintPulse(now) {
   const cycle = ((now - pulseOrigin) % PULSE_DURATION_MS) / PULSE_DURATION_MS;
   const eased = easeOutCubic(cycle);
   const scale = 1 + eased * 1.75;
-  const opacity = 0.9 * (1 - eased);
-  const scaleValue = String(scale);
-  const opacityValue = String(opacity);
+  const opacity = String(0.9 * (1 - eased));
+  const transform = `translate3d(0,0,0) scale(${scale})`;
 
-  for (const dot of pulseDots) {
-    dot.style.setProperty("--pulse-scale", scaleValue);
-    dot.style.setProperty("--pulse-opacity", opacityValue);
+  for (const ring of pulseRings) {
+    ring.style.transform = transform;
+    ring.style.webkitTransform = transform;
+    ring.style.opacity = opacity;
   }
 }
 
 function tickPulse(now) {
-  if (!pulseDots.length) {
+  if (!pulseRings.length) {
     pulseFrame = 0;
     return;
   }
@@ -201,7 +212,7 @@ function tickPulse(now) {
 }
 
 function startPulse() {
-  if (!pulseDots.length) return;
+  if (!pulseRings.length) return;
   if (!pulseFrame) {
     pulseFrame = requestAnimationFrame(tickPulse);
   }
@@ -215,7 +226,7 @@ function startPulse() {
   }
 }
 
-if (pulseDots.length) {
+if (pulseRings.length) {
   startPulse();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
@@ -226,7 +237,7 @@ if (pulseDots.length) {
   });
 }
 
-/* —— Capability marquee (translate3d + rAF — CSS keyframes freeze on iOS Safari) —— */
+/* —— Capability marquee (scrollLeft + rAF — same as ABPD; survives iPhone) —— */
 const capabilityTrack = document.querySelector("[data-capability-track]");
 const capabilityMarquee = document.querySelector("[data-capability-marquee]");
 const capabilitySet = document.querySelector("[data-capability-set]");
@@ -250,15 +261,8 @@ function stopCapabilityMarquee() {
   }
 }
 
-function paintCapabilityMarquee() {
-  if (!capabilityMarquee) return;
-  const value = `translate3d(${-capabilityOffset}px, 0, 0)`;
-  capabilityMarquee.style.transform = value;
-  capabilityMarquee.style.webkitTransform = value;
-}
-
 function tickCapabilityMarquee(now) {
-  if (!capabilityMarquee || !capabilitySetWidth) {
+  if (!capabilityTrack || !capabilitySetWidth) {
     capabilityFrame = 0;
     return;
   }
@@ -267,7 +271,7 @@ function tickCapabilityMarquee(now) {
   const delta = Math.min((now - capabilityLastTime) / 1000, 0.05);
   capabilityLastTime = now;
   capabilityOffset = (capabilityOffset + CAPABILITY_PX_PER_SECOND * delta) % capabilitySetWidth;
-  paintCapabilityMarquee();
+  capabilityTrack.scrollLeft = capabilityOffset;
   capabilityFrame = requestAnimationFrame(tickCapabilityMarquee);
 }
 
@@ -292,8 +296,8 @@ function updateCapabilityMarquee() {
 
   stopCapabilityMarquee();
   capabilityMarquee.querySelectorAll("[data-capability-clone]").forEach((node) => node.remove());
+  capabilityTrack.scrollLeft = 0;
   capabilityOffset = 0;
-  paintCapabilityMarquee();
 
   const setWidth = capabilitySet.offsetWidth;
   const trackWidth = capabilityTrack.clientWidth;
