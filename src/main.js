@@ -14,7 +14,7 @@ const projects = [
     tools: "Figma, reusable components",
     focus: "Interior trade services",
     image: asset("images/project-dcp.webp"),
-    imageAlt: "Commercial interior construction site with framing and unfinished ceiling systems",
+    imageAlt: "Interior construction worker breaking a concrete floor inside an open commercial space",
   },
   {
     id: "abpd",
@@ -26,8 +26,8 @@ const projects = [
     role: "UX/UI, website structure",
     tools: "Figma, WordPress, Elementor",
     focus: "Service clarity and quotes",
-    image: asset("images/project-abpd-thumb.webp"),
-    imageAlt: "Pier drilling equipment on a construction site",
+    image: asset("images/project-abpd.webp"),
+    imageAlt: "Skid steer with a drilling auger working on a foundation site",
   },
   {
     id: "tasquantum",
@@ -39,8 +39,8 @@ const projects = [
     role: "UX/UI, information architecture",
     tools: "Figma, website development",
     focus: "Equipment discovery",
-    image: asset("images/about-secondary.webp"),
-    imageAlt: "Industrial interior atmosphere pending approved Tasquantum project photography",
+    image: asset("images/project-tasquantum.webp"),
+    imageAlt: "Fabricated drilling auger and core barrels displayed on a shop floor",
   },
 ];
 
@@ -107,6 +107,13 @@ function renderCarousel(nextIndex) {
     nextImage.alt = "";
   }
   if (nextName) nextName.textContent = next.title;
+
+  const indexLabel = carousel.querySelector("[data-carousel-index]");
+  const totalLabel = carousel.querySelector("[data-carousel-total]");
+  if (indexLabel) indexLabel.textContent = String(index + 1).padStart(2, "0");
+  if (totalLabel) totalLabel.textContent = ` / ${String(projects.length).padStart(2, "0")}`;
+  resetProgress();
+  paintProgress(reducedMotion() ? 1 : 0);
 }
 
 function bindCarouselControl(selector, delta) {
@@ -161,6 +168,108 @@ carousel?.addEventListener("keydown", (event) => {
     renderCarousel(index + 1);
   }
 });
+
+const SLIDE_MS = 7000;
+const segmentsRoot = carousel?.querySelector("[data-carousel-segments]");
+const segmentFills = [];
+const progressHolds = new Set();
+let progressOrigin = performance.now();
+let progressFrozen = 0;
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function reducedMotion() {
+  return motionQuery.matches;
+}
+
+if (segmentsRoot) {
+  projects.forEach(() => {
+    const segment = document.createElement("span");
+    segment.className = "carousel__segment";
+    const fill = document.createElement("span");
+    fill.className = "carousel__segment-fill";
+    segment.appendChild(fill);
+    segmentsRoot.appendChild(segment);
+    segmentFills.push(fill);
+  });
+}
+
+function holdProgress(reason) {
+  if (progressHolds.has(reason)) return;
+  if (progressHolds.size === 0) progressFrozen = performance.now();
+  progressHolds.add(reason);
+}
+
+function releaseProgress(reason) {
+  if (!progressHolds.has(reason)) return;
+  progressHolds.delete(reason);
+  if (progressHolds.size === 0 && progressFrozen) {
+    progressOrigin += performance.now() - progressFrozen;
+    progressFrozen = 0;
+  }
+}
+
+function resetProgress() {
+  progressOrigin = progressHolds.size ? progressFrozen : performance.now();
+}
+
+function progressAmount() {
+  const end = progressHolds.size ? progressFrozen : performance.now();
+  return Math.min(1, Math.max(0, (end - progressOrigin) / SLIDE_MS));
+}
+
+const nextProgress = carousel?.querySelector("[data-carousel-next-progress]");
+
+function paintProgress(amount) {
+  segmentFills.forEach((fill, segmentIndex) => {
+    let scale = 0;
+    if (segmentIndex < index) scale = 1;
+    else if (segmentIndex === index) scale = amount;
+    fill.style.transform = `scaleX(${scale})`;
+  });
+  if (nextProgress) nextProgress.style.transform = `scaleX(${amount})`;
+}
+
+if (carousel && segmentFills.length) {
+  if (reducedMotion()) holdProgress("reduced");
+  holdProgress("offscreen");
+
+  carousel.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") holdProgress("hover");
+  });
+  carousel.addEventListener("pointerleave", (event) => {
+    if (event.pointerType === "mouse") releaseProgress("hover");
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") holdProgress("hidden");
+    else releaseProgress("hidden");
+  });
+  motionQuery.addEventListener("change", () => {
+    if (reducedMotion()) holdProgress("reduced");
+    else releaseProgress("reduced");
+    paintProgress(reducedMotion() ? 1 : progressAmount());
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) releaseProgress("offscreen");
+        else holdProgress("offscreen");
+      });
+    },
+    { threshold: 0.35 },
+  );
+  observer.observe(carousel);
+
+  window.setInterval(() => {
+    if (reducedMotion() || progressHolds.size) return;
+    const amount = progressAmount();
+    if (amount >= 1) {
+      renderCarousel(index + 1);
+      return;
+    }
+    paintProgress(amount);
+  }, 50);
+}
 
 renderCarousel(0);
 
