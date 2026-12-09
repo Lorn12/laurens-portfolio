@@ -666,10 +666,12 @@ button {
 }
 
 .hero__card {
-  /* Solid glass fill — backdrop-filter on this card freezes iPhone button pulse. */
+  /* Glass blur on the card itself so it frosts the hero photo behind it. */
   position: relative;
   overflow: visible;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-radius: 16px;
   padding: 16px;
   display: flex;
@@ -768,7 +770,7 @@ button {
   gap: 10px 12px;
   padding: 12px;
   border-radius: 10px;
-  background: rgba(14, 16, 18, 0.73);
+  background: rgba(14, 16, 18, 0.7);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   font-size: 11px;
