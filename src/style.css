@@ -820,19 +820,30 @@ button {
   position: absolute;
   top: 0;
   z-index: 2;
-  width: 40px;
+  width: 48px;
   height: 100%;
   pointer-events: none;
 }
 
+/* Match page bg (#F9F9F9) — pure white fades read as a hard outline */
 .marquee__fade::before {
   left: 0;
-  background: linear-gradient(to right, #fff 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(
+    to right,
+    #f9f9f9 0%,
+    rgba(249, 249, 249, 0.7) 40%,
+    rgba(249, 249, 249, 0) 100%
+  );
 }
 
 .marquee__fade::after {
   right: 0;
-  background: linear-gradient(to left, #fff 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(
+    to left,
+    #f9f9f9 0%,
+    rgba(249, 249, 249, 0.7) 40%,
+    rgba(249, 249, 249, 0) 100%
+  );
 }
 
 .marquee__viewport {

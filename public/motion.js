@@ -64,7 +64,9 @@
   var offset = 0;
   var last = 0;
   var timer = 0;
-  var viewportWidth = window.innerWidth;
+  var resizeTimer = 0;
+  var measureTimer = 0;
+  var lastViewWidth = -1;
 
   function stopMarquee() {
     if (timer) {
@@ -78,7 +80,8 @@
     if (!last) last = now;
     var delta = Math.min((now - last) / 1000, 0.05);
     last = now;
-    offset = (offset + PX_PER_SEC * delta) % setWidth;
+    offset += PX_PER_SEC * delta;
+    if (offset >= setWidth) offset -= setWidth;
     track.scrollLeft = offset;
   }
 
@@ -90,9 +93,17 @@
     }, 32);
   }
 
+  function measureSetWidth() {
+    if (!set) return 0;
+    /* Prefer exact layout width; round to avoid subpixel loop hitch */
+    var rect = set.getBoundingClientRect().width;
+    return Math.round(rect) || set.offsetWidth || 0;
+  }
+
   function updateMarquee() {
     if (!track || !marquee || !set) return;
     stopMarquee();
+
     var clones = marquee.querySelectorAll("[data-capability-clone]");
     for (var c = 0; c < clones.length; c += 1) {
       clones[c].parentNode.removeChild(clones[c]);
@@ -100,12 +111,19 @@
     track.scrollLeft = 0;
     offset = 0;
 
-    var width = set.offsetWidth;
+    var width = measureSetWidth();
     var view = track.clientWidth;
-    if (!width) return;
+    if (!width) {
+      /* Layout not ready — retry instead of leaving the ticker stuck */
+      window.clearTimeout(measureTimer);
+      measureTimer = window.setTimeout(updateMarquee, 120);
+      return;
+    }
 
     setWidth = width;
-    var copies = Math.max(2, Math.ceil((view + width) / width));
+    lastViewWidth = view;
+
+    var copies = Math.max(2, Math.ceil((view + width) / width) + 1);
     for (var n = 1; n < copies; n += 1) {
       var clone = set.cloneNode(true);
       clone.removeAttribute("data-capability-set");
@@ -116,10 +134,18 @@
     startMarquee();
   }
 
+  function scheduleMarqueeUpdate() {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      /* Double rAF so flex/font layout settles after resize */
+      window.requestAnimationFrame(function () {
+        window.requestAnimationFrame(updateMarquee);
+      });
+    }, 80);
+  }
+
   function onResize() {
-    if (window.innerWidth === viewportWidth) return;
-    viewportWidth = window.innerWidth;
-    updateMarquee();
+    scheduleMarqueeUpdate();
   }
 
   if (track && marquee && set) {
@@ -128,18 +154,29 @@
     window.setTimeout(updateMarquee, 500);
     window.addEventListener("resize", onResize);
     window.addEventListener("orientationchange", function () {
-      viewportWidth = -1;
-      onResize();
+      scheduleMarqueeUpdate();
     });
     window.addEventListener("pageshow", updateMarquee);
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") {
         last = 0;
-        startMarquee();
+        if (!timer) startMarquee();
+        scheduleMarqueeUpdate();
       }
     });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(updateMarquee);
+    }
+    if (typeof ResizeObserver !== "undefined") {
+      var ro = new ResizeObserver(function () {
+        if (Math.abs(track.clientWidth - lastViewWidth) < 1 && setWidth) {
+          var next = measureSetWidth();
+          if (next && Math.abs(next - setWidth) < 1) return;
+        }
+        scheduleMarqueeUpdate();
+      });
+      ro.observe(track);
+      ro.observe(set);
     }
   }
 })();
