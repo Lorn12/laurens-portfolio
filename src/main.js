@@ -63,6 +63,7 @@ mobileNav?.querySelectorAll("a").forEach((link) => {
 
 const carousel = document.querySelector("[data-carousel]");
 let index = 0;
+let enterToken = 0;
 
 function renderCarousel(nextIndex) {
   if (!carousel) return;
@@ -82,17 +83,19 @@ function renderCarousel(nextIndex) {
   const nextName = carousel.querySelector("[data-carousel-next-name]");
 
   if (image) {
-    const swap = () => {
-      image.src = project.image;
-      image.alt = project.imageAlt;
-      image.classList.remove("is-fading");
-    };
-
-    if (image.getAttribute("src") && image.getAttribute("src") !== project.image) {
-      image.classList.add("is-fading");
-      window.setTimeout(swap, 120);
-    } else {
-      swap();
+    const changing = image.getAttribute("src") && image.getAttribute("src") !== project.image;
+    image.src = project.image;
+    image.alt = project.imageAlt;
+    image.classList.remove("is-entering");
+    if (changing && !reducedMotion()) {
+      const token = ++enterToken;
+      image.classList.add("is-entering");
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          if (token !== enterToken) return;
+          image.classList.remove("is-entering");
+        });
+      });
     }
   }
   if (kicker) kicker.textContent = project.kicker;

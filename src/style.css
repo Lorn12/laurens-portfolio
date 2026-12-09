@@ -1116,14 +1116,30 @@ button {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: opacity 0.25s ease;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-.carousel__image img.is-fading {
-  opacity: 0.35;
+/* Halden slide enter: photo fades in while settling from a slight zoom. */
+.carousel__image img.is-entering {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel__image img,
+  .carousel__image img.is-entering {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 .carousel__kicker {
