@@ -453,38 +453,43 @@ button {
   z-index: 2;
 }
 
-/* Layered between bg and fg so pipes cut across the name */
+/*
+  LAUREN. watermark — shared visual treatment at every breakpoint.
+  Desktop soft wash is the reference: neutrals-700 at 48% alpha.
+  Breakpoints only change size + position (no opacity/color/tracking overrides).
+  Layered between bg (z0) and fg (z2) so pipes cut across the name.
+*/
 .hero__name {
   position: absolute;
   z-index: 1;
   left: max(var(--hero-pad-x), calc((100% - var(--content-max)) / 2));
   top: 68px;
-  transform: none;
   margin: 0;
   width: max-content;
   max-width: min(var(--content-max), calc(100% - (2 * var(--hero-pad-x))));
-  font-size: 52px;
+  overflow: visible;
+  font-family: inherit;
+  font-size: clamp(48px, 13.5vw, 72px);
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.01em;
-  color: rgba(14, 16, 18, 0.8);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: rgba(14, 16, 18, 0.48);
   text-align: left;
   white-space: nowrap;
   user-select: none;
+  pointer-events: none;
 }
 
-/* Stacked tablet: large watermark, not full desktop scale */
+/* Regular / large tablet (stacked): scale up, keep shared wash */
 @media (min-width: 810px) {
   .hero__name {
     top: 140px;
     transform: translateY(-50%);
     font-size: clamp(88px, 12vw, 160px);
-    line-height: 0.9;
-    letter-spacing: -0.03em;
-    color: rgba(14, 16, 18, 0.48);
   }
 }
 
+/* Desktop editorial scale */
 @media (min-width: 1200px) {
   .hero__name {
     top: 28%;
