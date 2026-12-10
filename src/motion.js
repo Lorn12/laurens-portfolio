@@ -1,7 +1,8 @@
 /**
- * iPhone Chrome/Safari motion — classic script (not type=module).
+ * iPhone Chrome/Safari motion.
  * Uses setInterval as the primary driver because iOS Low Power Mode
  * throttles requestAnimationFrame hard. Same approach as ABPD/DCP.
+ * Imported from main.js so the file is content-hashed (no stale /motion.js).
  */
 (function () {
   "use strict";
@@ -240,10 +241,12 @@
     }
 
     function paintHeroSlide(entry, opacity, scale, zIndex) {
+      var show = opacity > 0.001;
       entry.slide.style.opacity = String(opacity);
       entry.slide.style.zIndex = String(zIndex);
+      entry.slide.style.visibility = show ? "visible" : "hidden";
       /* Opacity on both slide + img — iPhone Chrome sometimes skips one layer */
-      paintHeroLayer(entry.bg, opacity > 0 ? 1 : 0, scale);
+      paintHeroLayer(entry.bg, show ? 1 : 0, scale);
     }
 
     function paintHeroFg(opacity, scale) {

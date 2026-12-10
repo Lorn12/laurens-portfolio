@@ -1,4 +1,7 @@
 import "./style.css";
+/* Side-effect motion (hero / marquee / pulse). Bundled + hashed so iPhone
+   cannot keep a stale /motion.js from public/. Still uses setInterval. */
+import "./motion.js";
 
 const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, "")}`;
 
@@ -276,4 +279,4 @@ if (carousel && segmentFills.length) {
 
 renderCarousel(0);
 
-/* Pulse + capabilities marquee live in /motion.js (classic script for iPhone). */
+/* Pulse + capabilities marquee + hero rotation live in ./motion.js. */
