@@ -424,12 +424,19 @@ button {
   position: absolute;
   inset: 0;
   z-index: 0;
+  /* Promote a stable compositing root for iPhone Chrome opacity fades */
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
 }
 
 .hero__slide {
   position: absolute;
   inset: 0;
   opacity: 0;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .hero__slide:first-child {
@@ -449,6 +456,15 @@ button {
   max-width: none;
   object-fit: cover;
   object-position: 78% 42%;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+  transform-origin: center center;
+  -webkit-transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* Avoid iOS image drag ghost + selection while the stage is pointer-events:none */
+  -webkit-user-drag: none;
+  user-select: none;
 }
 
 @media (min-width: 810px) {
@@ -512,9 +528,11 @@ button {
   }
 
   .hero__slide:first-child,
-  .hero__fg {
+  .hero__fg,
+  .hero__slide:first-child .hero__bg {
     opacity: 1 !important;
-    transform: none !important;
+    transform: translate3d(0, 0, 0) !important;
+    -webkit-transform: translate3d(0, 0, 0) !important;
   }
 }
 
