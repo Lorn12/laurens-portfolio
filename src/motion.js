@@ -184,7 +184,10 @@
   /* —— Hero background rotation ——
      Desktop (fine pointer): 8s hold + 1500ms opacity crossfade + slight zoom.
      iPhone/touch: hard cut only — opacity fades on full-bleed photos often
-     never paint in Chrome iOS even when setInterval is healthy (pulse works). */
+     never paint in Chrome iOS even when setInterval is healthy (pulse works).
+     prefers-reduced-motion does not freeze this slideshow. It is a slow
+     background change, and iOS Reduce Motion is aimed at system motion
+     (app switches, icon effects). The Selected Work carousel still pauses. */
   var heroRoot = document.querySelector("[data-hero-rotation]");
   var heroFg = document.querySelector("[data-hero-fg]");
   var heroSlideNodes = heroRoot ? heroRoot.querySelectorAll("[data-hero-slide]") : [];
@@ -318,7 +321,7 @@
     }
 
     function tickHero(now) {
-      if (heroHidden || heroMotion.matches || heroList.length < 2) return;
+      if (heroHidden || heroList.length < 2) return;
       var elapsed = now - heroModeStart;
 
       if (!heroFinePointer) {
@@ -342,7 +345,7 @@
     }
 
     function startHero() {
-      if (heroMotion.matches || heroList.length < 2) {
+      if (heroList.length < 2) {
         showHeroStatic();
         return;
       }
@@ -377,14 +380,8 @@
     }
 
     function onHeroMotionChange() {
-      if (heroMotion.matches) showHeroStatic();
-      else {
-        heroIndex = 0;
-        heroMode = "hold";
-        heroModeStart = performance.now();
-        heroPausedAt = 0;
-        startHero();
-      }
+      if (!heroTimer && !heroHidden) startHero();
+      paintHero(performance.now());
     }
 
     document.addEventListener("visibilitychange", onHeroVisibility);

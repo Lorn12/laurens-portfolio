@@ -540,21 +540,6 @@ button {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__slide:not(:first-child) {
-    display: none !important;
-  }
-
-  .hero__slide:first-child,
-  .hero__fg,
-  .hero__slide:first-child .hero__bg {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transform: translate3d(0, 0, 0) !important;
-    -webkit-transform: translate3d(0, 0, 0) !important;
-  }
-}
-
 .hero__bg {
   z-index: 0;
 }
