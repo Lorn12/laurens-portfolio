@@ -182,19 +182,17 @@
   }
 
   /* —— Hero background rotation ——
-     Hold ~8s, then a 1500ms ease-in-out crossfade. Zoom is background-only.
-     Pipework mask tracks frame 01 only.
-     Same iPhone driver as pulse: setInterval + translate3d/opacity writes.
-     All frame srcs are real <img src> so Vite rewrites GitHub Pages paths. */
+     Desktop (fine pointer): 8s hold + 1500ms opacity crossfade + slight zoom.
+     iPhone/touch: hard cut only — opacity fades on full-bleed photos often
+     never paint in Chrome iOS even when setInterval is healthy (pulse works). */
   var heroRoot = document.querySelector("[data-hero-rotation]");
   var heroFg = document.querySelector("[data-hero-fg]");
   var heroSlideNodes = heroRoot ? heroRoot.querySelectorAll("[data-hero-slide]") : [];
   var heroMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  /* Scale zoom fights iPhone Chrome layer updates under glass; keep it for fine pointers only. */
-  var heroCanZoom = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var heroFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var HERO_HOLD = 8000;
   var HERO_FADE = 1500;
-  var HERO_SCALE = heroCanZoom ? 0.04 : 0;
+  var HERO_SCALE = heroFinePointer ? 0.04 : 0;
 
   if (heroRoot && heroSlideNodes.length) {
     var heroList = [];
@@ -209,25 +207,16 @@
       var slide = heroSlideNodes[h];
       var bg = slide.querySelector(".hero__bg");
       if (!bg) continue;
-      bg.style.willChange = "transform, opacity";
-      bg.style.webkitBackfaceVisibility = "hidden";
-      bg.style.backfaceVisibility = "hidden";
-      bg.style.webkitTransformOrigin = "center center";
-      bg.style.transformOrigin = "center center";
-      slide.style.willChange = "opacity";
-      slide.style.webkitBackfaceVisibility = "hidden";
-      slide.style.backfaceVisibility = "hidden";
       slide.style.webkitTransform = "translate3d(0,0,0)";
       slide.style.transform = "translate3d(0,0,0)";
+      bg.style.webkitTransform = "translate3d(0,0,0)";
+      bg.style.transform = "translate3d(0,0,0)";
       heroList.push({ slide: slide, bg: bg });
     }
 
     if (heroFg) {
-      heroFg.style.willChange = "transform, opacity";
-      heroFg.style.webkitBackfaceVisibility = "hidden";
-      heroFg.style.backfaceVisibility = "hidden";
-      heroFg.style.webkitTransformOrigin = "center center";
-      heroFg.style.transformOrigin = "center center";
+      heroFg.style.webkitTransform = "translate3d(0,0,0)";
+      heroFg.style.transform = "translate3d(0,0,0)";
     }
 
     function heroEase(t) {
@@ -238,8 +227,35 @@
       if (!img) return;
       var transform = "translate3d(0,0,0) scale(" + scale + ")";
       img.style.opacity = String(opacity);
+      img.style.visibility = opacity > 0.001 ? "visible" : "hidden";
       img.style.webkitTransform = transform;
       img.style.transform = transform;
+    }
+
+    /* iPhone path: class + visibility/z-index only (no opacity tween). */
+    function paintHeroCut() {
+      var count = heroList.length;
+      var i;
+      for (i = 0; i < count; i += 1) {
+        var on = i === heroIndex;
+        var entry = heroList[i];
+        if (on) entry.slide.classList.add("is-active");
+        else entry.slide.classList.remove("is-active");
+        entry.slide.style.visibility = on ? "visible" : "hidden";
+        entry.slide.style.zIndex = on ? "2" : "0";
+        entry.slide.style.opacity = on ? "1" : "0";
+        entry.bg.style.opacity = "1";
+        entry.bg.style.visibility = "visible";
+        entry.bg.style.webkitTransform = "translate3d(0,0,0)";
+        entry.bg.style.transform = "translate3d(0,0,0)";
+      }
+      if (heroFg) {
+        var showFg = heroIndex === 0;
+        heroFg.style.visibility = showFg ? "visible" : "hidden";
+        heroFg.style.opacity = showFg ? "1" : "0";
+        heroFg.style.webkitTransform = "translate3d(0,0,0)";
+        heroFg.style.transform = "translate3d(0,0,0)";
+      }
     }
 
     function paintHeroSlide(entry, opacity, scale, zIndex) {
@@ -247,7 +263,8 @@
       entry.slide.style.opacity = String(opacity);
       entry.slide.style.zIndex = String(zIndex);
       entry.slide.style.visibility = show ? "visible" : "hidden";
-      /* Opacity on both slide + img — iPhone Chrome sometimes skips one layer */
+      if (show) entry.slide.classList.add("is-active");
+      else entry.slide.classList.remove("is-active");
       paintHeroLayer(entry.bg, show ? 1 : 0, scale);
     }
 
@@ -258,6 +275,12 @@
     function paintHero(now) {
       var count = heroList.length;
       if (!count) return;
+
+      if (!heroFinePointer) {
+        paintHeroCut();
+        return;
+      }
+
       var i;
       if (heroMode === "fade") {
         var fadeT = Math.min((now - heroModeStart) / HERO_FADE, 1);
@@ -291,15 +314,22 @@
       heroIndex = 0;
       heroMode = "hold";
       heroPausedAt = 0;
-      for (var i = 0; i < heroList.length; i += 1) {
-        paintHeroSlide(heroList[i], i === 0 ? 1 : 0, 1, i === 0 ? 1 : 0);
-      }
-      paintHeroFg(1, 1);
+      paintHero(performance.now());
     }
 
     function tickHero(now) {
       if (heroHidden || heroMotion.matches || heroList.length < 2) return;
       var elapsed = now - heroModeStart;
+
+      if (!heroFinePointer) {
+        if (elapsed >= HERO_HOLD) {
+          heroIndex = (heroIndex + 1) % heroList.length;
+          heroModeStart = now;
+          paintHeroCut();
+        }
+        return;
+      }
+
       if (heroMode === "hold" && elapsed >= HERO_HOLD) {
         heroMode = "fade";
         heroModeStart = now;
@@ -371,7 +401,6 @@
     if (heroMotion.addEventListener) heroMotion.addEventListener("change", onHeroMotionChange);
     else if (heroMotion.addListener) heroMotion.addListener(onHeroMotionChange);
 
-    /* First paint immediately — same as pulse rings (no async gate). */
     paintHero(performance.now());
     startHero();
   }

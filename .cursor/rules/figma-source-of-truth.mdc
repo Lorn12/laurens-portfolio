@@ -39,4 +39,4 @@ Detailed layouts exist mainly for 1440 and 400. Do not invent missing tablet lay
 
 - Capabilities marquee: fixed CAPABILITIES label; skills scroll; respect `prefers-reduced-motion`
 - Selected Work carousel: DCP → ABPD → Tasquantum → DCP; keyboard-friendly controls
-- Hero background rotation (handoff `6922:51`): pipework → commercial interior → manufacturing → pier drilling. 8s hold, 1500ms crossfade, background scale 1 to 1.04. Pipework mask fades with frame 01 only. Reduced motion keeps the original still.
+- Hero background rotation (handoff `6922:51`): pipework → commercial interior → manufacturing → pier drilling. 8s hold. Desktop: 1500ms crossfade + scale 1 to 1.04. iPhone/touch: hard cut (opacity fades on full-bleed photos fail in Chrome iOS). Pipework mask with frame 01 only. Reduced motion keeps the original still.

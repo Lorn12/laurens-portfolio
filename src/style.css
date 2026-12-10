@@ -450,14 +450,19 @@ button {
   position: absolute;
   inset: 0;
   opacity: 0;
+  visibility: hidden;
+  z-index: 0;
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-.hero__slide:first-child {
+.hero__slide:first-child,
+.hero__slide.is-active {
   opacity: 1;
+  visibility: visible;
+  z-index: 2;
 }
 
 .hero__bg,
@@ -544,6 +549,7 @@ button {
   .hero__fg,
   .hero__slide:first-child .hero__bg {
     opacity: 1 !important;
+    visibility: visible !important;
     transform: translate3d(0, 0, 0) !important;
     -webkit-transform: translate3d(0, 0, 0) !important;
   }
