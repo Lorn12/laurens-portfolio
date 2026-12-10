@@ -55,20 +55,58 @@
       <section class="hero" aria-label="Hero">
         <div class="hero__panel">
           <div class="hero__stage">
-            <img
-              class="hero__bg"
-              src="/images/hero-industrial.webp"
-              alt="Industrial facility with stainless steel piping and process equipment"
-              width="1376"
-              height="768"
-            />
+            <div class="hero__slides" data-hero-rotation aria-hidden="true">
+              <div class="hero__slide" data-hero-slide data-hero-frame="1">
+                <img
+                  class="hero__bg"
+                  src="/images/hero-industrial.webp"
+                  alt=""
+                  width="1376"
+                  height="768"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+              <div class="hero__slide" data-hero-slide data-hero-frame="2">
+                <img
+                  class="hero__bg"
+                  alt=""
+                  width="1672"
+                  height="941"
+                  decoding="async"
+                  data-src="/images/hero-02-commercial-interior.webp"
+                />
+              </div>
+              <div class="hero__slide" data-hero-slide data-hero-frame="3">
+                <img
+                  class="hero__bg"
+                  alt=""
+                  width="1672"
+                  height="941"
+                  decoding="async"
+                  data-src="/images/hero-03-industrial-manufacturing.webp"
+                />
+              </div>
+              <div class="hero__slide" data-hero-slide data-hero-frame="4">
+                <img
+                  class="hero__bg"
+                  alt=""
+                  width="1672"
+                  height="941"
+                  decoding="async"
+                  data-src="/images/hero-04-pier-drilling.webp"
+                />
+              </div>
+            </div>
             <p class="hero__name" aria-hidden="true">LAUREN.</p>
             <img
               class="hero__fg"
+              data-hero-fg
               src="/images/hero-industrial-fg.webp"
               alt=""
               width="1376"
               height="768"
+              decoding="async"
             />
             <div class="hero__gradient" aria-hidden="true"></div>
           </div>

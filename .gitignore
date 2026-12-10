@@ -1,5 +1,6 @@
 node_modules/
 dist/
+.tmp-images/
 .DS_Store
 .env
 .env.*

@@ -420,6 +420,26 @@ button {
   overflow: hidden;
 }
 
+.hero__slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.hero__slide:first-child {
+  opacity: 1;
+}
+
+.hero__slide .hero__bg:not([src]) {
+  visibility: hidden;
+}
+
 .hero__bg,
 .hero__fg {
   position: absolute;
@@ -442,6 +462,59 @@ button {
   .hero__bg,
   .hero__fg {
     object-position: 68% 45%;
+  }
+}
+
+/* Frames 02–04 keep their own subject. Frame 01 stays on the positions above so the pipe mask stays registered. */
+.hero__slide[data-hero-frame="2"] .hero__bg {
+  object-position: 76% 38%;
+}
+
+.hero__slide[data-hero-frame="3"] .hero__bg {
+  object-position: 80% 40%;
+}
+
+.hero__slide[data-hero-frame="4"] .hero__bg {
+  object-position: 84% 58%;
+}
+
+@media (min-width: 810px) {
+  .hero__slide[data-hero-frame="2"] .hero__bg {
+    object-position: 64% 40%;
+  }
+
+  .hero__slide[data-hero-frame="3"] .hero__bg {
+    object-position: 68% 42%;
+  }
+
+  .hero__slide[data-hero-frame="4"] .hero__bg {
+    object-position: 72% 52%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero__slide[data-hero-frame="2"] .hero__bg {
+    object-position: 52% 45%;
+  }
+
+  .hero__slide[data-hero-frame="3"] .hero__bg {
+    object-position: 56% 45%;
+  }
+
+  .hero__slide[data-hero-frame="4"] .hero__bg {
+    object-position: 58% 48%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__slide:not(:first-child) {
+    display: none !important;
+  }
+
+  .hero__slide:first-child,
+  .hero__fg {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

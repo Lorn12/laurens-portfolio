@@ -3,6 +3,8 @@
 .cursor
 node_modules
 dist
+.tmp-images
+scripts
 docs
 *.md
 .env
