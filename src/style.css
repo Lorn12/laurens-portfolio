@@ -443,10 +443,6 @@ button {
   opacity: 1;
 }
 
-.hero__slide .hero__bg:not([src]) {
-  visibility: hidden;
-}
-
 .hero__bg,
 .hero__fg {
   position: absolute;

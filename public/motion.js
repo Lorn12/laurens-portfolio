@@ -182,88 +182,77 @@
 
   /* —— Hero background rotation ——
      Hold ~8s, then a 1500ms ease-in-out crossfade. Zoom is background-only.
-     The pipework mask tracks frame 01 and fades with it.
-     iPhone notes: setInterval (not rAF), no img.decode(), resolve lazy
-     URLs from the frame-01 src (Vite rewrites src but not data-src). */
+     Pipework mask tracks frame 01 only.
+     Same iPhone driver as pulse: setInterval + translate3d/opacity writes.
+     All frame srcs are real <img src> so Vite rewrites GitHub Pages paths. */
   var heroRoot = document.querySelector("[data-hero-rotation]");
   var heroFg = document.querySelector("[data-hero-fg]");
-  var heroSlides = heroRoot ? heroRoot.querySelectorAll("[data-hero-slide]") : [];
+  var heroSlideNodes = heroRoot ? heroRoot.querySelectorAll("[data-hero-slide]") : [];
   var heroMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var HERO_HOLD = 8000;
   var HERO_FADE = 1500;
   var HERO_SCALE = 0.04;
-  var HERO_LOAD_MS = 10000;
 
-  if (heroRoot && heroSlides.length) {
+  if (heroRoot && heroSlideNodes.length) {
     var heroList = [];
-    for (var h = 0; h < heroSlides.length; h += 1) heroList.push(heroSlides[h]);
-
     var heroIndex = 0;
     var heroMode = "hold";
     var heroModeStart = performance.now();
     var heroTimer = 0;
     var heroPausedAt = 0;
-    var heroReady = false;
-    var heroHolds = { hidden: false, offscreen: false };
-    var heroLayerImgs = [];
+    var heroHidden = document.visibilityState !== "visible";
 
-    function collectHeroLayers() {
-      heroLayerImgs = [];
-      for (var i = 0; i < heroList.length; i += 1) {
-        var bg = heroList[i].querySelector(".hero__bg");
-        if (bg) heroLayerImgs.push(bg);
-      }
-      if (heroFg) heroLayerImgs.push(heroFg);
+    for (var h = 0; h < heroSlideNodes.length; h += 1) {
+      var slide = heroSlideNodes[h];
+      var bg = slide.querySelector(".hero__bg");
+      if (!bg) continue;
+      bg.style.willChange = "transform, opacity";
+      bg.style.webkitBackfaceVisibility = "hidden";
+      bg.style.backfaceVisibility = "hidden";
+      bg.style.webkitTransformOrigin = "center center";
+      bg.style.transformOrigin = "center center";
+      slide.style.willChange = "opacity";
+      slide.style.webkitBackfaceVisibility = "hidden";
+      slide.style.backfaceVisibility = "hidden";
+      slide.style.webkitTransform = "translate3d(0,0,0)";
+      slide.style.transform = "translate3d(0,0,0)";
+      heroList.push({ slide: slide, bg: bg });
     }
 
-    function armHeroLayers(active) {
-      collectHeroLayers();
-      for (var i = 0; i < heroLayerImgs.length; i += 1) {
-        var img = heroLayerImgs[i];
-        img.style.willChange = active ? "transform, opacity" : "auto";
-        img.style.webkitBackfaceVisibility = "hidden";
-        img.style.backfaceVisibility = "hidden";
-        img.style.webkitTransformOrigin = "center center";
-        img.style.transformOrigin = "center center";
-      }
-      for (var s = 0; s < heroList.length; s += 1) {
-        heroList[s].style.willChange = active ? "opacity" : "auto";
-        heroList[s].style.webkitBackfaceVisibility = "hidden";
-        heroList[s].style.backfaceVisibility = "hidden";
-        heroList[s].style.webkitTransform = "translate3d(0,0,0)";
-        heroList[s].style.transform = "translate3d(0,0,0)";
-      }
+    if (heroFg) {
+      heroFg.style.willChange = "transform, opacity";
+      heroFg.style.webkitBackfaceVisibility = "hidden";
+      heroFg.style.backfaceVisibility = "hidden";
+      heroFg.style.webkitTransformOrigin = "center center";
+      heroFg.style.transformOrigin = "center center";
     }
 
     function heroEase(t) {
       return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     }
 
-    function heroTransform(scale) {
-      return "translate3d(0,0,0) scale(" + scale + ")";
-    }
-
-    function paintHeroLayer(img, scale) {
+    function paintHeroLayer(img, opacity, scale) {
       if (!img) return;
-      var transform = heroTransform(scale);
+      var transform = "translate3d(0,0,0) scale(" + scale + ")";
+      img.style.opacity = String(opacity);
       img.style.webkitTransform = transform;
       img.style.transform = transform;
     }
 
-    function paintHeroSlide(slide, opacity, scale, zIndex) {
-      slide.style.opacity = String(opacity);
-      slide.style.zIndex = String(zIndex);
-      paintHeroLayer(slide.querySelector(".hero__bg"), scale);
+    function paintHeroSlide(entry, opacity, scale, zIndex) {
+      entry.slide.style.opacity = String(opacity);
+      entry.slide.style.zIndex = String(zIndex);
+      /* Opacity on both slide + img — iPhone Chrome sometimes skips one layer */
+      paintHeroLayer(entry.bg, opacity > 0 ? 1 : 0, scale);
     }
 
     function paintHeroFg(opacity, scale) {
-      if (!heroFg) return;
-      heroFg.style.opacity = String(opacity);
-      paintHeroLayer(heroFg, scale);
+      paintHeroLayer(heroFg, opacity, scale);
     }
 
     function paintHero(now) {
       var count = heroList.length;
+      if (!count) return;
       var i;
       if (heroMode === "fade") {
         var fadeT = Math.min((now - heroModeStart) / HERO_FADE, 1);
@@ -289,37 +278,22 @@
       paintHeroFg(heroIndex === 0 ? 1 : 0, heroIndex === 0 ? scale : 1);
     }
 
-    function heroBlocked() {
-      return heroHolds.hidden || heroHolds.offscreen || heroMotion.matches || !heroReady;
-    }
-
-    function stopHero() {
+    function showHeroStatic() {
       if (heroTimer) {
         window.clearInterval(heroTimer);
         heroTimer = 0;
       }
-    }
-
-    function syncHero() {
-      var now = performance.now();
-      if (heroBlocked()) {
-        if (!heroPausedAt) heroPausedAt = now;
-        stopHero();
-        return;
+      heroIndex = 0;
+      heroMode = "hold";
+      heroPausedAt = 0;
+      for (var i = 0; i < heroList.length; i += 1) {
+        paintHeroSlide(heroList[i], i === 0 ? 1 : 0, 1, i === 0 ? 1 : 0);
       }
-      if (heroPausedAt) {
-        heroModeStart += now - heroPausedAt;
-        heroPausedAt = 0;
-      }
-      if (!heroTimer) {
-        heroTimer = window.setInterval(function () {
-          tickHero(performance.now());
-        }, 32);
-      }
+      paintHeroFg(1, 1);
     }
 
     function tickHero(now) {
-      if (heroBlocked()) return;
+      if (heroHidden || heroMotion.matches || heroList.length < 2) return;
       var elapsed = now - heroModeStart;
       if (heroMode === "hold" && elapsed >= HERO_HOLD) {
         heroMode = "fade";
@@ -332,179 +306,68 @@
       paintHero(now);
     }
 
-    function showHeroStatic() {
-      stopHero();
-      heroReady = false;
-      heroIndex = 0;
-      heroMode = "hold";
-      heroPausedAt = 0;
-      armHeroLayers(false);
-      for (var i = 0; i < heroList.length; i += 1) {
-        paintHeroSlide(heroList[i], i === 0 ? 1 : 0, 1, i === 0 ? 1 : 0);
-      }
-      paintHeroFg(1, 1);
-    }
-
-    /* Vite rewrites frame-01 src for GitHub Pages base, but leaves data-src alone.
-       Prefer img.src/currentSrc — they are always absolute; getAttribute is not. */
-    function resolveHeroSrc(src) {
-      if (!src) return "";
-      var frame1 = heroList[0] && heroList[0].querySelector(".hero__bg");
-      var baseSrc = frame1 && (frame1.currentSrc || frame1.src || "");
-      var file = String(src).replace(/^.*\//, "");
-      if (baseSrc) {
-        try {
-          return new URL(file, baseSrc.replace(/[^/]+$/, "")).href;
-        } catch (err) {
-          /* fall through */
-        }
-      }
-      try {
-        return new URL(file, window.location.href.replace(/[^/]+$/, "") + "images/").href;
-      } catch (err2) {
-        return src;
-      }
-    }
-
-    function loadHeroImage(img) {
-      var raw = img.getAttribute("data-src");
-      if (!raw) return Promise.resolve(!!(img.complete && img.naturalWidth));
-      var src = resolveHeroSrc(raw);
-      return new Promise(function (resolve) {
-        var settled = false;
-        var timer = window.setTimeout(function () {
-          finish(!!(img.complete && img.naturalWidth));
-        }, HERO_LOAD_MS);
-
-        function finish(ok) {
-          if (settled) return;
-          settled = true;
-          window.clearTimeout(timer);
-          resolve(ok);
-        }
-
-        /* Skip img.decode() — it can hang on iPhone Chrome/Safari. */
-        function ready() {
-          finish(true);
-        }
-
-        img.onload = ready;
-        img.onerror = function () {
-          finish(false);
-        };
-        img.src = src;
-        if (img.complete && img.naturalWidth) ready();
-      });
-    }
-
-    function beginHero() {
+    function startHero() {
       if (heroMotion.matches || heroList.length < 2) {
         showHeroStatic();
         return;
       }
-      var restart = !heroReady;
-      heroReady = true;
-      armHeroLayers(true);
-      if (restart) {
+      if (!heroTimer) {
+        heroTimer = window.setInterval(function () {
+          tickHero(performance.now());
+        }, 32);
+      }
+      paintHero(performance.now());
+    }
+
+    function resumeHeroClock() {
+      var now = performance.now();
+      if (heroPausedAt) {
+        heroModeStart += now - heroPausedAt;
+        heroPausedAt = 0;
+      }
+      startHero();
+    }
+
+    function onHeroVisibility() {
+      heroHidden = document.visibilityState !== "visible";
+      if (heroHidden) {
+        if (!heroPausedAt) heroPausedAt = performance.now();
+        if (heroTimer) {
+          window.clearInterval(heroTimer);
+          heroTimer = 0;
+        }
+        return;
+      }
+      resumeHeroClock();
+    }
+
+    function onHeroMotionChange() {
+      if (heroMotion.matches) showHeroStatic();
+      else {
         heroIndex = 0;
         heroMode = "hold";
         heroModeStart = performance.now();
         heroPausedAt = 0;
+        startHero();
       }
-      paintHero(performance.now());
-      syncHero();
-    }
-
-    function onHeroVisibility() {
-      heroHolds.hidden = document.visibilityState !== "visible";
-      if (!heroHolds.hidden && heroReady) {
-        paintHero(performance.now());
-      }
-      syncHero();
     }
 
     document.addEventListener("visibilitychange", onHeroVisibility);
     window.addEventListener("pageshow", function () {
-      heroHolds.hidden = document.visibilityState !== "visible";
-      if (heroLoaded) beginHero();
-      else prepareHero();
+      heroHidden = document.visibilityState !== "visible";
+      heroIndex = 0;
+      heroMode = "hold";
+      heroModeStart = performance.now();
+      heroPausedAt = 0;
+      if (heroHidden) showHeroStatic();
+      else startHero();
     });
-    window.addEventListener("orientationchange", function () {
-      if (!heroReady) return;
-      window.setTimeout(function () {
-        paintHero(performance.now());
-        syncHero();
-      }, 120);
-    });
-
-    if (typeof IntersectionObserver !== "undefined") {
-      var heroWatch = new IntersectionObserver(
-        function (entries) {
-          /* threshold 0 — iPhone URL-bar resize was falsely pausing at 0.15 */
-          heroHolds.offscreen = !entries[0] || !entries[0].isIntersecting;
-          syncHero();
-        },
-        { threshold: 0, rootMargin: "80px 0px" }
-      );
-      var heroPanel = heroRoot.closest(".hero");
-      heroWatch.observe(heroPanel || heroRoot);
-    }
-
-    var heroLoading = false;
-    var heroLoaded = false;
-
-    function prepareHero() {
-      if (heroMotion.matches) {
-        showHeroStatic();
-        return;
-      }
-      if (heroLoaded) {
-        beginHero();
-        return;
-      }
-      if (heroLoading) return;
-      heroLoading = true;
-      var pending = [];
-      for (var p = 1; p < heroList.length; p += 1) pending.push(heroList[p]);
-
-      if (!pending.length) {
-        heroLoaded = true;
-        heroLoading = false;
-        beginHero();
-        return;
-      }
-
-      Promise.all(
-        pending.map(function (slide) {
-          var img = slide.querySelector(".hero__bg");
-          return loadHeroImage(img).then(function (ok) {
-            return ok ? slide : null;
-          });
-        })
-      ).then(function (loaded) {
-        var kept = [heroList[0]];
-        for (var n = 0; n < loaded.length; n += 1) {
-          if (loaded[n]) kept.push(loaded[n]);
-          else if (pending[n].parentNode) pending[n].parentNode.removeChild(pending[n]);
-        }
-        heroList = kept;
-        heroLoaded = true;
-        heroLoading = false;
-        if (heroMotion.matches) showHeroStatic();
-        else beginHero();
-      });
-    }
-
-    function onHeroMotionChange() {
-      prepareHero();
-    }
 
     if (heroMotion.addEventListener) heroMotion.addEventListener("change", onHeroMotionChange);
     else if (heroMotion.addListener) heroMotion.addListener(onHeroMotionChange);
 
-    armHeroLayers(false);
-    paintHeroSlide(heroList[0], 1, 1, 1);
-    paintHeroFg(1, 1);
-    prepareHero();
+    /* First paint immediately — same as pulse rings (no async gate). */
+    paintHero(performance.now());
+    startHero();
   }
 })();
