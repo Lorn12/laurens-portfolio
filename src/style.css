@@ -380,36 +380,14 @@ button {
   padding: 0 var(--panel-inset) 16px;
 }
 
-.hero__panel {
+/* Frame clips the radius. Stage (photos) and panel (glass UI) are siblings so
+   iPhone Chrome can fade photos without sharing an overflow+backdrop-filter context. */
+.hero__frame {
   --hero-pad-x: 20px;
   position: relative;
-  isolation: isolate;
   min-height: 0;
   border-radius: var(--radius-panel);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 18px;
-  padding: 24px 20px;
   color: #fff;
-}
-
-@media (min-width: 810px) {
-  .hero__panel {
-    --hero-pad-x: 32px;
-    min-height: 760px;
-    gap: 24px;
-    padding: 32px 32px 20px;
-  }
-}
-
-@media (min-width: 1200px) {
-  .hero__panel {
-    --hero-pad-x: 64px;
-    min-height: 811px;
-    padding: 40px 64px 20px;
-  }
 }
 
 .hero__stage {
@@ -418,13 +396,52 @@ button {
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  border-radius: inherit;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+}
+
+.hero__panel {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 24px 20px;
+  /* No overflow/isolation here — glass cards must not trap the photo stage */
+  overflow: visible;
+}
+
+@media (min-width: 810px) {
+  .hero__frame {
+    --hero-pad-x: 32px;
+  }
+
+  .hero__panel {
+    min-height: 760px;
+    gap: 24px;
+    padding: 32px 32px 20px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero__frame {
+    --hero-pad-x: 64px;
+  }
+
+  .hero__panel {
+    min-height: 811px;
+    padding: 40px 64px 20px;
+  }
 }
 
 .hero__slides {
   position: absolute;
   inset: 0;
   z-index: 0;
-  /* Promote a stable compositing root for iPhone Chrome opacity fades */
   transform: translate3d(0, 0, 0);
   -webkit-transform: translate3d(0, 0, 0);
 }
@@ -693,6 +710,7 @@ button {
   align-items: flex-start;
   gap: 16px;
   /* Mobile + regular tablet: eyebrow + title share one frosted panel */
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   background: rgba(0, 0, 0, 0.4);
   border-radius: 16px;
@@ -711,6 +729,7 @@ button {
     gap: 24px;
     max-width: 675px;
     /* Desktop + large tablet: drop shared panel; title sits free */
+    -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: transparent;
     border-radius: 0;
@@ -723,6 +742,7 @@ button {
 
   /* Desktop + large tablet: eyebrow alone in a frosted chip */
   .hero__intro .eyebrow {
+    -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
     background: rgba(0, 0, 0, 0.48);
     border-radius: 999px;
@@ -754,6 +774,7 @@ button {
   position: relative;
   overflow: visible;
   background: rgba(0, 0, 0, 0.36);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-radius: 16px;
   padding: 16px;
@@ -854,6 +875,7 @@ button {
   padding: 12px;
   border-radius: 10px;
   background: rgba(14, 16, 18, 0.7);
+  -webkit-backdrop-filter: blur(5px);
   backdrop-filter: blur(5px);
   font-size: 11px;
   font-weight: 500;

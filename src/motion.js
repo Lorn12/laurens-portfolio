@@ -190,9 +190,11 @@
   var heroFg = document.querySelector("[data-hero-fg]");
   var heroSlideNodes = heroRoot ? heroRoot.querySelectorAll("[data-hero-slide]") : [];
   var heroMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  /* Scale zoom fights iPhone Chrome layer updates under glass; keep it for fine pointers only. */
+  var heroCanZoom = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var HERO_HOLD = 8000;
   var HERO_FADE = 1500;
-  var HERO_SCALE = 0.04;
+  var HERO_SCALE = heroCanZoom ? 0.04 : 0;
 
   if (heroRoot && heroSlideNodes.length) {
     var heroList = [];

@@ -53,13 +53,17 @@
 
     <main id="main" tabindex="-1">
       <section class="hero" aria-label="Hero">
-        <div class="hero__panel">
+        <div class="hero__frame">
+          <!--
+            Stage is a sibling of the UI panel (not nested with backdrop-filter cards).
+            iPhone Chrome freezes opacity fades when photos share overflow+isolation with glass.
+          -->
           <div class="hero__stage">
             <div class="hero__slides" data-hero-rotation aria-hidden="true">
               <div class="hero__slide" data-hero-slide data-hero-frame="1">
                 <img
                   class="hero__bg"
-                  src="/images/hero-industrial.webp?v=20261209"
+                  src="/images/hero-industrial.webp?v=20261210"
                   alt=""
                   width="1376"
                   height="768"
@@ -70,7 +74,7 @@
               <div class="hero__slide" data-hero-slide data-hero-frame="2">
                 <img
                   class="hero__bg"
-                  src="/images/hero-02-commercial-interior.webp?v=20261209"
+                  src="/images/hero-02-commercial-interior.webp?v=20261210"
                   alt=""
                   width="1672"
                   height="941"
@@ -80,7 +84,7 @@
               <div class="hero__slide" data-hero-slide data-hero-frame="3">
                 <img
                   class="hero__bg"
-                  src="/images/hero-03-industrial-manufacturing.webp?v=20261209"
+                  src="/images/hero-03-industrial-manufacturing.webp?v=20261210"
                   alt=""
                   width="1672"
                   height="941"
@@ -90,7 +94,7 @@
               <div class="hero__slide" data-hero-slide data-hero-frame="4">
                 <img
                   class="hero__bg"
-                  src="/images/hero-04-pier-drilling.webp?v=20261209"
+                  src="/images/hero-04-pier-drilling.webp?v=20261210"
                   alt=""
                   width="1672"
                   height="941"
@@ -102,7 +106,7 @@
             <img
               class="hero__fg"
               data-hero-fg
-              src="/images/hero-industrial-fg.webp?v=20261209"
+              src="/images/hero-industrial-fg.webp?v=20261210"
               alt=""
               width="1376"
               height="768"
@@ -110,37 +114,39 @@
             />
             <div class="hero__gradient" aria-hidden="true"></div>
           </div>
-          <div class="hero__meta content-shell">
-            <p>01 / INDUSTRIAL DESIGN PORTFOLIO</p>
-            <p>WEB DESIGNER / DEVELOPER</p>
-          </div>
-          <div class="hero__body content-shell">
-            <div class="hero__content">
-              <div class="hero__intro">
-                <p class="eyebrow eyebrow--white"><span class="dot"></span> WEB DESIGN / DEVELOPMENT / UX-UI</p>
-                <h1 class="hero__title">Web Designer.<br />Website Developer.</h1>
-              </div>
-              <div class="hero__card">
-                <p class="hero__copy">
-                  I design and build websites for industrial, construction, and technical businesses, bringing together
-                  UX/UI, responsive development, and clear content.
-                </p>
-                <div class="hero__actions">
-                  <a class="btn btn--primary" href="#work">
-                    <span class="dot dot--white dot--pulse"></span> Explore My Work
-                  </a>
-                  <a class="btn btn--ghost" href="#" data-linkedin aria-label="LinkedIn profile (URL pending)">
-                    <span class="dot"></span> LinkedIn
-                  </a>
+          <div class="hero__panel">
+            <div class="hero__meta content-shell">
+              <p>01 / INDUSTRIAL DESIGN PORTFOLIO</p>
+              <p>WEB DESIGNER / DEVELOPER</p>
+            </div>
+            <div class="hero__body content-shell">
+              <div class="hero__content">
+                <div class="hero__intro">
+                  <p class="eyebrow eyebrow--white"><span class="dot"></span> WEB DESIGN / DEVELOPMENT / UX-UI</p>
+                  <h1 class="hero__title">Web Designer.<br />Website Developer.</h1>
+                </div>
+                <div class="hero__card">
+                  <p class="hero__copy">
+                    I design and build websites for industrial, construction, and technical businesses, bringing together
+                    UX/UI, responsive development, and clear content.
+                  </p>
+                  <div class="hero__actions">
+                    <a class="btn btn--primary" href="#work">
+                      <span class="dot dot--white dot--pulse"></span> Explore My Work
+                    </a>
+                    <a class="btn btn--ghost" href="#" data-linkedin aria-label="LinkedIn profile (URL pending)">
+                      <span class="dot"></span> LinkedIn
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-            <div class="hero__divider" aria-hidden="true"></div>
-            <div class="hero__footer" aria-hidden="true">
-              <span>UX/UI DESIGN</span>
-              <span>WORDPRESS / ELEMENTOR</span>
-              <span>DESIGN SYSTEMS</span>
-              <span>SEO / GEO</span>
+              <div class="hero__divider" aria-hidden="true"></div>
+              <div class="hero__footer" aria-hidden="true">
+                <span>UX/UI DESIGN</span>
+                <span>WORDPRESS / ELEMENTOR</span>
+                <span>DESIGN SYSTEMS</span>
+                <span>SEO / GEO</span>
+              </div>
             </div>
           </div>
         </div>
