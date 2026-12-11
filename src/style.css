@@ -819,10 +819,6 @@ button {
 }
 
 @media (max-width: 809px) {
-  .hero__actions .btn--primary {
-    height: 52px;
-  }
-
   .hero__actions .btn {
     font-size: 13px;
     letter-spacing: 0.2px;

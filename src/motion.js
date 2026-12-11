@@ -7,11 +7,16 @@
 (function () {
   "use strict";
 
-  /* —— Button pulse rings —— */
+  /* —— Button pulse rings ——
+     The ring stays inside the button's existing gap so it does not cross
+     the label. Every button keeps the same gap and padding. */
   var PULSE_MS = 1600;
+  var PULSE_GROW = 1.75;
+  var PULSE_AIR = 3;
   var pulseDots = document.querySelectorAll(".dot--pulse");
   var pulseRings = [];
   var pulseOrigin = performance.now();
+  var pulseGrow = PULSE_GROW;
 
   for (var i = 0; i < pulseDots.length; i += 1) {
     var dot = pulseDots[i];
@@ -30,11 +35,30 @@
     return 1 - Math.pow(1 - t, 3);
   }
 
+  function measurePulseGrow() {
+    var limit = PULSE_GROW;
+    var fullScale = 1 + PULSE_GROW;
+    var i;
+    for (i = 0; i < pulseRings.length; i += 1) {
+      var dot = pulseRings[i].parentElement;
+      var btn = dot && dot.parentElement;
+      if (!dot || !btn || !dot.offsetWidth) continue;
+      var gap = parseFloat(window.getComputedStyle(btn).columnGap);
+      if (!isFinite(gap)) gap = 12;
+      var ringHalf = (pulseRings[i].offsetWidth || 10) / 2;
+      var room = dot.offsetWidth / 2 + gap;
+      if (room - ringHalf * fullScale >= PULSE_AIR) continue;
+      var grow = (room - PULSE_AIR) / ringHalf - 1;
+      if (grow < limit) limit = grow;
+    }
+    pulseGrow = Math.max(0.4, Math.min(PULSE_GROW, limit));
+  }
+
   function paintPulse(now) {
     if (!pulseRings.length) return;
     var cycle = ((now - pulseOrigin) % PULSE_MS) / PULSE_MS;
     var eased = easeOutCubic(cycle);
-    var scale = 1 + eased * 1.75;
+    var scale = 1 + eased * pulseGrow;
     var opacity = String(0.9 * (1 - eased));
     var transform = "translate3d(0,0,0) scale(" + scale + ")";
     for (var r = 0; r < pulseRings.length; r += 1) {
@@ -45,13 +69,17 @@
   }
 
   if (pulseRings.length) {
+    measurePulseGrow();
     paintPulse(performance.now());
     window.setInterval(function () {
       paintPulse(performance.now());
     }, 32);
+    window.addEventListener("resize", measurePulseGrow);
+    window.addEventListener("orientationchange", measurePulseGrow);
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") {
         pulseOrigin = performance.now();
+        measurePulseGrow();
       }
     });
   }
