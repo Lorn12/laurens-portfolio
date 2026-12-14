@@ -216,9 +216,11 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin: 0;
   font-size: var(--eyebrow-size);
   font-weight: 500;
   letter-spacing: 0.45px;
+  line-height: 1.1;
   text-transform: uppercase;
   color: var(--color-neutrals-600);
 }
@@ -892,17 +894,7 @@ button {
 .marquee .content-shell {
   display: flex;
   align-items: center;
-  gap: 24px;
   min-height: 80px;
-}
-
-.marquee__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-shrink: 0;
-  font-size: 13px;
-  font-weight: 500;
 }
 
 /* Fade wrapper stays fixed; scroll lives on the inner viewport (ABPD / iPhone-safe) */
@@ -910,6 +902,7 @@ button {
   position: relative;
   flex: 1;
   min-width: 0;
+  width: 100%;
 }
 
 .marquee__fade::before,
@@ -1020,6 +1013,11 @@ button {
     grid-template-columns: auto 1fr;
     gap: 40px;
     align-items: start;
+  }
+
+  /* Raise the small eyebrow so its caps share a top line with the H2. */
+  .intro > .eyebrow {
+    margin-top: -0.2em;
   }
 
   .intro__body {
@@ -1513,7 +1511,12 @@ button {
     align-items: start;
   }
 
+  .capabilities__head > .eyebrow {
+    margin-top: -0.2em;
+  }
+
   .capabilities__head .section-title {
+    margin-top: 0;
     max-width: 920px;
     justify-self: end;
   }
@@ -1600,10 +1603,16 @@ button {
   .process-head {
     grid-template-columns: auto 1fr;
     gap: 40px;
+    align-items: start;
     margin-bottom: 60px;
   }
 
+  .process-head > .eyebrow {
+    margin-top: -0.2em;
+  }
+
   .process-head .section-title {
+    margin-top: 0;
     max-width: 920px;
     justify-self: end;
   }
@@ -1682,6 +1691,11 @@ button {
 .evidence-row {
   padding: 12px 0 19px;
   border-bottom: 1px solid var(--color-neutrals-300);
+}
+
+/* Keep the first evidence label on the same top line as the left eyebrow. */
+.evidence-row:first-child {
+  padding-top: 6px;
 }
 
 .evidence-row__project {
