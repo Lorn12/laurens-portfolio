@@ -1417,6 +1417,7 @@ button {
 }
 
 .about__photo {
+  position: relative;
   border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 540 / 425;
@@ -1429,7 +1430,25 @@ button {
 }
 
 .about__caption {
-  margin-top: 16px;
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1;
+  margin: 0;
+  font-size: var(--eyebrow-size);
+  font-weight: 500;
+  letter-spacing: 0.45px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(14, 16, 18, 0.45);
+}
+
+@media (min-width: 1200px) {
+  .about__caption {
+    left: 24px;
+    bottom: 24px;
+  }
 }
 
 .about__title {
