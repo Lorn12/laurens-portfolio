@@ -1300,14 +1300,15 @@ button {
 .carousel__meta {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px 18px;
+  /* Gaps collection: gap-s (16) between fact cells; label→value uses gap-xs (8) below */
+  gap: 16px;
   padding: 13px 0;
   border-top: 1px solid var(--color-divider-dark);
   border-bottom: 1px solid var(--color-divider-dark);
 }
 
 .carousel__meta dt {
-  margin: 0 0 8px;
+  margin: 0 0 8px; /* gap-xs */
   color: var(--color-muted-on-dark);
   font-size: 12px;
   font-weight: 500;

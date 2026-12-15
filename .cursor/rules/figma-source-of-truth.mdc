@@ -34,6 +34,7 @@ Detailed layouts exist mainly for 1440 and 400. Do not invent missing tablet lay
 - Font: Inter
 - Desktop gutters ~80px; rounded panels 16px outer + 64px inner; radius 24px
 - Mobile: 12px outer + 24px inner; radius 20px; H1 42 / H2 36
+- Fact pairs (label → value): `gap-xs` (8). Stacked project facts between rows: `gap-s` (16). Do not use raw 4 / 9 / 12 for label–value.
 
 ## Interactions
 
