@@ -14,6 +14,13 @@ File: `https://www.figma.com/design/xN8y5wwemMGPbJAAY0UqVv/Portfolio`
 - Tablet 768: `6543:753`
 - Mobile 400: `6543:932`
 
+## Work listing
+
+- Desktop 1440: `7035:31`
+- Large tablet 1280: `7035:235`
+- Tablet 768: `7035:414`
+- Mobile 400: `7035:550`
+
 Detailed layouts exist mainly for 1440 and 400. Do not invent missing tablet layouts.
 
 ## Live CSS breakpoints (Halden / Framer-aligned)

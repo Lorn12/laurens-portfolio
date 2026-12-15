@@ -15,13 +15,14 @@ This repo is HTML + Vite + Tailwind CSS v4 + Express health server. Do not intro
 ## Live in code now
 
 - Home: `index.html` (sections matching Home Page desktop `6444:92` and mobile `6543:932`)
+- Work listing: `work.html` (Figma desktop `7035:31` and mobile `7035:550`)
 - Hero rotation assets: `hero-industrial.webp` + `hero-industrial-fg.webp`, then `hero-02-commercial-interior.webp`, `hero-03-industrial-manufacturing.webp`, `hero-04-pier-drilling.webp`
 - 404: `404.html` stub
 - Responsive CSS: Halden/Framer sizes — stack below `1200px`, tablet tokens from `810px`
 
 ## Not built yet — stop and ask
 
-About, Services, Contact, Work listing, case studies, Process page, Login, and any inner pages.
+About, Services, Contact (standalone), case studies, Process page, Login, and any other inner pages.
 
 ## Rules of engagement
 
