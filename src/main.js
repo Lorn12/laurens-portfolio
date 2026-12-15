@@ -114,6 +114,9 @@ function renderCarousel(nextIndex) {
   }
   if (nextName) nextName.textContent = next.title;
 
+  const caseLink = carousel.querySelector(".carousel__case");
+  if (caseLink) caseLink.setAttribute("href", `#work-${project.id}`);
+
   const indexLabel = carousel.querySelector("[data-carousel-index]");
   const totalLabel = carousel.querySelector("[data-carousel-total]");
   if (indexLabel) indexLabel.textContent = String(index + 1).padStart(2, "0");
