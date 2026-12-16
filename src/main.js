@@ -16,8 +16,9 @@ const projects = [
     role: "UX/UI, design systems",
     tools: "Figma, reusable components",
     focus: "Interior trade services",
-    image: asset("images/project-dcp.webp"),
-    imageAlt: "Interior construction worker breaking a concrete floor inside an open commercial space",
+    image: asset("images/project-dcp-ui.webp"),
+    imageAlt:
+      "DCP Construction homepage hero with Built for the Build headline and interior construction photography",
   },
   {
     id: "abpd",
@@ -29,8 +30,9 @@ const projects = [
     role: "UX/UI, website structure",
     tools: "Figma, WordPress, Elementor",
     focus: "Service clarity and quotes",
-    image: asset("images/project-abpd.webp"),
-    imageAlt: "Skid steer with a drilling auger working on a foundation site",
+    image: asset("images/project-abpd-ui.webp"),
+    imageAlt:
+      "Live Affordable Bellbottom Pier Drilling homepage showing Pier Drilling in Greater Houston hero, navigation and quote CTAs",
   },
   {
     id: "tasquantum",
@@ -42,8 +44,8 @@ const projects = [
     role: "UX/UI, information architecture",
     tools: "Figma, website development",
     focus: "Equipment discovery",
-    image: asset("images/project-tasquantum.webp"),
-    imageAlt: "Fabricated drilling auger and core barrels displayed on a shop floor",
+    image: asset("images/project-tasquantum-ui.webp"),
+    imageAlt: "Tasquantum homepage showing Precision Direct from Texas headline and industrial tooling imagery",
   },
 ];
 

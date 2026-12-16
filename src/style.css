@@ -2050,16 +2050,160 @@ button {
   min-width: 0;
 }
 
+.device-showcase {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  padding: 4px 18% 6px 0;
+  min-width: 0;
+}
+
+.device-monitor {
+  position: relative;
+  width: 100%;
+  padding: 6px 6px 13px;
+  border-radius: 12px;
+  background: #23262a;
+  box-shadow:
+    inset 0 0 0 1px rgba(84, 88, 92, 0.45),
+    0 10px 24px rgba(14, 16, 18, 0.14);
+}
+
+.device-monitor__camera {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #121416;
+  transform: translateX(-50%);
+}
+
+.device-monitor__screen {
+  overflow: hidden;
+  border-radius: 3px;
+  background: #0e1012;
+}
+
+.device-monitor__neck {
+  display: block;
+  width: 7%;
+  min-width: 18px;
+  height: 28px;
+  margin: -1px auto 0;
+  background: #23262a;
+}
+
+.device-monitor__base {
+  display: block;
+  width: 34%;
+  min-width: 72px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: #23262a;
+  box-shadow: 0 2px 6px rgba(14, 16, 18, 0.1);
+}
+
+.device-phone {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 74%;
+  width: auto;
+  aspect-ratio: 9 / 19.5;
+  padding: 12px 5px 5px;
+  border-radius: 26px;
+  background: #23262a;
+  box-shadow:
+    inset 0 0 0 1px rgba(84, 88, 92, 0.5),
+    0 8px 18px rgba(14, 16, 18, 0.18);
+}
+
+.device-phone__island {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  z-index: 3;
+  width: 28%;
+  height: 7px;
+  border-radius: 999px;
+  background: #0a0b0c;
+  transform: translateX(-50%);
+}
+
+.device-phone__screen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 20px;
+  background: #fff;
+}
+
+@media (min-width: 810px) and (max-width: 1199px) {
+  .device-showcase {
+    padding-right: 16%;
+  }
+
+  .device-phone {
+    height: 70%;
+  }
+}
+
+@media (max-width: 809px) {
+  .device-showcase {
+    padding-right: 20%;
+  }
+
+  .device-monitor {
+    padding: 4px 4px 8px;
+    border-radius: 8px;
+  }
+
+  .device-monitor__neck {
+    height: 16px;
+  }
+
+  .device-phone {
+    height: 78%;
+    border-radius: 18px;
+    padding: 9px 3px 3px;
+  }
+
+  .device-phone__screen {
+    border-radius: 14px;
+  }
+
+  .device-phone__island {
+    top: 6px;
+    height: 5px;
+  }
+}
+
 .project-card__image {
   width: 100%;
   height: auto;
   aspect-ratio: 643 / 450;
   object-fit: cover;
   border-radius: 20px;
+  background: var(--color-neutrals-200);
+}
+
+/* UI screenshots keep native ratio so the full homepage shows */
+.project-card__image--ui {
+  aspect-ratio: unset;
+  object-fit: contain;
+  object-position: top center;
+  height: auto;
+  border-radius: 0;
+  background: transparent;
 }
 
 @media (max-width: 809px) {
-  .project-card__image {
+  .project-card__image:not(.project-card__image--ui) {
     aspect-ratio: 328 / 230;
   }
 }
