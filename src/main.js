@@ -16,9 +16,9 @@ const projects = [
     role: "UX/UI, design systems",
     tools: "Figma, reusable components",
     focus: "Interior trade services",
-    image: asset("images/project-dcp-ui.webp"),
+    image: asset("images/project-dcp-ui.webp?v=live"),
     imageAlt:
-      "DCP Construction homepage hero with Built for the Build headline and interior construction photography",
+      "Live DCP Construction homepage showing Commercial Interior Construction That Keeps Projects Moving hero, navigation and bid CTAs",
   },
   {
     id: "abpd",

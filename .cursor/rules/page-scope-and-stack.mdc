@@ -30,5 +30,6 @@ About, Services, Contact (standalone), case studies, Process page, Login, and an
 - Figma is the visual source of truth for homepage layout and copy already in the frames
 - Do not invent testimonials, metrics, contact details, LinkedIn URL, or unapproved project imagery
 - LinkedIn hrefs stay `#` until the user provides a verified profile URL
+- Live project sites: DCP `https://dcpconstruction-tx.com/`, ABPD `https://abpierdrilling.com/`, Tasquantum `https://www.tasquantum.com/`
 - ABPD/Tasquantum imagery in Figma may be illustrative — replace when user approves authentic assets
 - Update this rule when frame IDs or live pages change

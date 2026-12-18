@@ -2295,6 +2295,8 @@ button {
 .project-card__case img {
   width: 20px;
   height: 20px;
+  /* SVG strokes are white for dark panels; invert on light project cards */
+  filter: brightness(0);
 }
 
 .page-404 {
